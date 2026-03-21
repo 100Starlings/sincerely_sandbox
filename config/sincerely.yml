@@ -1,0 +1,21 @@
+defaults: &defaults
+  notification_model_name: Notification
+  delivery_methods:
+    email:
+      delivery_system: Sincerely::DeliverySystems::EmailAwsSes
+      options:
+        region: <%= ENV['AWS_REGION'] %>
+        access_key_id: <%= ENV['AWS_ACCESS_KEY_ID'] %>
+        secret_access_key: <%= ENV['AWS_SECRET_ACCESS_KEY'] %>
+        configuration_set_name: sincerely-config
+test:
+  <<: *defaults
+
+development:
+  <<: *defaults
+
+staging:
+  <<: *defaults
+
+production:
+  <<: *defaults

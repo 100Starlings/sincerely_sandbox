@@ -1,0 +1,20 @@
+class CreateSincerelyDeliveryEvents < ActiveRecord::Migration[8.1]
+  def change
+    create_table :sincerely_delivery_events do |t|
+      t.string :message_id
+      t.string :delivery_system
+      t.string :event_type
+      t.string :recipient
+      t.string :delivery_event_type
+      t.string :delivery_event_subtype
+      t.text :options
+      t.datetime :timestamp
+
+      t.timestamps
+    end
+
+    add_index :sincerely_delivery_events, :message_id
+    add_index :sincerely_delivery_events, :delivery_system
+    add_index :sincerely_delivery_events, :created_at
+  end
+end
