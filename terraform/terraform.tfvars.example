@@ -1,0 +1,27 @@
+# Sincerely AWS Infrastructure - Example Configuration
+# Copy this file to terraform.tfvars and fill in your values
+#
+# terraform.tfvars is gitignored - never commit sensitive values!
+
+# AWS region for all resources
+aws_region = "us-east-1"
+
+# Project name (used for resource naming)
+project_name = "sincerely"
+
+# Environment (dev, staging, production)
+environment = "dev"
+
+# Your webhook URL where SES events will be sent
+# This must be publicly accessible and handle HTTPS
+# Example: https://your-app.herokuapp.com/ses_webhooks
+webhook_url = "https://your-app.com/ses_webhooks"
+
+# OPTIONAL: Specific email to verify for sending
+# Leave empty if using domain verification
+sender_email = ""
+
+# OPTIONAL: Domain to verify for sending (recommended for production)
+# This allows sending from any address @yourdomain.com
+# You'll need to add DKIM records to your DNS after apply
+sender_domain = ""
