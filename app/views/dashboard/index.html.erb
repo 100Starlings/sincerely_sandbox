@@ -1,0 +1,636 @@
+<!-- Hero Section -->
+<div class="hero">
+  <h1><%= AppConfig::APP_NAME %></h1>
+  <p class="hero-subtitle"><%= AppConfig::APP_DESCRIPTION %></p>
+  <div class="hero-actions">
+    <a href="<%= AppConfig::ENGINE_PATH %>" class="btn btn-primary">
+      <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+      Dashboard
+    </a>
+    <a href="<%= AppConfig::LINKS[:landing_page] %>" target="_blank" class="btn btn-secondary">
+      Landing Page
+    </a>
+  </div>
+</div>
+
+<!-- Quick Start -->
+<div class="card">
+  <h2>Quick Start</h2>
+  <p class="section-description">Set up Sincerely in your Rails app in 4 steps.</p>
+
+  <div class="step">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <div class="step-title">Add to Gemfile</div>
+      <div class="code-block">
+        <code>gem "sincerely"</code>
+        <button class="copy-btn" data-copy='gem "sincerely"' title="Copy">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <div class="step-title">Run the generators</div>
+      <div class="code-block">
+        <pre>rails g sincerely:install
+rails g sincerely:migration Notification
+rails g sincerely:events
+rails db:migrate</pre>
+        <button class="copy-btn" data-copy="rails g sincerely:install && rails g sincerely:migration Notification && rails g sincerely:events && rails db:migrate" title="Copy">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <div class="step-title">Mount the engine in routes.rb</div>
+      <div class="code-block">
+        <pre># config/routes.rb
+mount Sincerely::Engine => "/sincerely"</pre>
+        <button class="copy-btn" data-copy='mount Sincerely::Engine => "/sincerely"' title="Copy">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <div class="step-title">Open the dashboard</div>
+      <div class="code-block">
+        <pre># Start your Rails server
+rails server
+
+# Visit http://localhost:3000/sincerely
+# Create templates and manage notifications</pre>
+        <button class="copy-btn" data-copy="rails server" title="Copy">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-note">
+    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    <span>To send emails, configure AWS SES credentials. See the <a href="#" onclick="document.querySelector('[data-tab=aws]').click(); return false;">AWS Setup</a> tab below or use our <a href="<%= AppConfig::LINKS[:terraform] %>" target="_blank">Terraform module</a>.</span>
+  </div>
+</div>
+
+<!-- Code Snippets -->
+<div class="card">
+  <h2>Code Snippets</h2>
+  <p class="section-description">Programmatic usage for background jobs and integrations.</p>
+
+  <div class="snippets-tabs">
+    <button class="snippet-tab active" data-tab="send">Send Email</button>
+    <button class="snippet-tab" data-tab="aws">AWS Setup</button>
+    <button class="snippet-tab" data-tab="webhook">Webhooks</button>
+    <button class="snippet-tab" data-tab="status">Check Status</button>
+    <button class="snippet-tab" data-tab="auth">Authentication</button>
+  </div>
+
+  <div class="snippet-content" id="snippet-send">
+    <div class="code-block">
+      <pre># Send email from a background job or service
+# Templates are created via the dashboard UI
+
+template = Sincerely::Templates::EmailLiquidTemplate.find_by!(name: "welcome")
+
+notification = Notification.create!(
+  recipient: user.email,
+  notification_type: "email",
+  template: template,
+  delivery_options: {
+    template_data: {
+      name: user.name,
+      confirmation_url: confirmation_url(user)
+    }
+  }
+)
+
+notification.deliver</pre>
+      <button class="copy-btn" data-copy='template = Sincerely::Templates::EmailLiquidTemplate.find_by!(name: "welcome")
+
+notification = Notification.create!(
+  recipient: user.email,
+  notification_type: "email",
+  template: template,
+  delivery_options: {
+    template_data: {
+      name: user.name,
+      confirmation_url: confirmation_url(user)
+    }
+  }
+)
+
+notification.deliver' title="Copy">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="snippet-content hidden" id="snippet-aws">
+    <div class="code-block">
+      <pre># Set up AWS infrastructure with Terraform
+# See terraform/ folder in this sandbox for complete config
+
+cd terraform
+cp terraform.tfvars.example terraform.tfvars
+# Edit terraform.tfvars with your values
+
+terraform init
+terraform plan
+terraform apply
+
+# Get your credentials
+terraform output aws_access_key_id
+terraform output -raw aws_secret_access_key
+
+# Resources created:
+# - SES Configuration Set (event tracking)
+# - SNS Topic (receives delivery events)
+# - IAM User (send email permissions)
+# - Webhook subscription (to your app)</pre>
+      <button class="copy-btn" data-copy="cd terraform && terraform init && terraform plan" title="Copy">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="snippet-content hidden" id="snippet-webhook">
+    <div class="code-block">
+      <pre># Generate webhook controller for AWS SES events
+rails g sincerely:aws_ses_webhook_controller SesWebhooks
+
+# The generated controller includes:
+# - SNS signature verification
+# - Subscription confirmation handling
+# - Event processing (bounce, delivery, open, click, complaint)
+
+# Configure AWS SES to send events to:
+# POST /ses_webhooks</pre>
+      <button class="copy-btn" data-copy="rails g sincerely:aws_ses_webhook_controller SesWebhooks" title="Copy">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="snippet-content hidden" id="snippet-status">
+    <div class="code-block">
+      <pre># Check notification status in your app
+notification = Notification.find(123)
+
+notification.delivery_state  # => "delivered"
+notification.delivered?      # => true
+notification.opened?         # => false
+notification.bounced?        # => false
+
+# Query by state
+Notification.where(delivery_state: "bounced")
+
+# State machine flow:
+# draft -> accepted -> delivered -> opened -> clicked
+#              \-> rejected / bounced / complained</pre>
+      <button class="copy-btn" data-copy='notification = Notification.find(123)
+notification.delivery_state
+notification.delivered?
+notification.opened?
+notification.bounced?' title="Copy">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="snippet-content hidden" id="snippet-auth">
+    <div class="code-block">
+      <pre># config/initializers/sincerely.rb
+
+# Option 1: Session-based auth (like this sandbox)
+Sincerely.authenticate_with = -> {
+  unless session[:authenticated]
+    redirect_to main_app.login_path, alert: "Please login"
+  end
+}
+
+# Option 2: With Devise
+Sincerely.authenticate_with = -> {
+  authenticate_user!
+  redirect_to "/" unless current_user.admin?
+}
+
+# Option 3: HTTP Basic Auth
+Sincerely.authenticate_with = -> {
+  authenticate_or_request_with_http_basic do |user, pass|
+    user == ENV["ADMIN_USER"] && pass == ENV["ADMIN_PASS"]
+  end
+}</pre>
+      <button class="copy-btn" data-copy='# config/initializers/sincerely.rb
+Sincerely.authenticate_with = -> {
+  unless session[:authenticated]
+    redirect_to main_app.login_path, alert: "Please login"
+  end
+}' title="Copy">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AWS Setup Guide -->
+<div class="card">
+  <h2>AWS Setup Guide</h2>
+  <p class="section-description">Complete step-by-step guide to configure AWS SES for sending emails.</p>
+
+  <div class="guide-section">
+    <h3 class="guide-title">
+      <span class="guide-number">1</span>
+      Prerequisites
+    </h3>
+    <div class="guide-content">
+      <p>Before you begin, make sure you have:</p>
+      <ul class="guide-list">
+        <li><strong>AWS Account</strong> - <a href="https://aws.amazon.com/free" target="_blank">Create one here</a> (free tier available)</li>
+        <li><strong>Terraform</strong> - <a href="https://developer.hashicorp.com/terraform/install" target="_blank">Install Terraform</a> (v1.0+)</li>
+        <li><strong>AWS CLI</strong> - <a href="https://aws.amazon.com/cli/" target="_blank">Install AWS CLI</a> (optional, for testing)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3 class="guide-title">
+      <span class="guide-number">2</span>
+      Create IAM User for Terraform
+    </h3>
+    <div class="guide-content">
+      <p>Create an IAM user that Terraform will use to create resources:</p>
+      <ol class="guide-steps">
+        <li>Go to <a href="https://console.aws.amazon.com/iam" target="_blank">IAM Console</a></li>
+        <li>Click <strong>Users</strong> → <strong>Create user</strong></li>
+        <li>Name: <code>terraform-admin</code></li>
+        <li>Click <strong>Attach policies directly</strong></li>
+        <li>Select the following policies:
+          <div class="code-block code-block-inline">
+            <pre>AmazonSESFullAccess
+AmazonSNSFullAccess
+IAMFullAccess</pre>
+          </div>
+        </li>
+        <li>Click <strong>Create user</strong></li>
+        <li>Go to the user → <strong>Security credentials</strong> → <strong>Create access key</strong></li>
+        <li>Choose <strong>Command Line Interface (CLI)</strong></li>
+        <li>Save the <code>Access Key ID</code> and <code>Secret Access Key</code></li>
+      </ol>
+      <div class="guide-warning">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+        <span>Never commit these credentials to git. Use environment variables or terraform.tfvars (gitignored).</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3 class="guide-title">
+      <span class="guide-number">3</span>
+      Configure AWS Credentials
+    </h3>
+    <div class="guide-content">
+      <p>Set up your credentials for Terraform:</p>
+      <div class="code-block">
+        <pre># Option A: Environment variables (recommended)
+export AWS_ACCESS_KEY_ID="your-access-key"
+export AWS_SECRET_ACCESS_KEY="your-secret-key"
+export AWS_REGION="us-east-1"
+
+# Option B: AWS CLI profile
+aws configure --profile sincerely
+# Enter your Access Key ID, Secret Key, and region</pre>
+        <button class="copy-btn" data-copy='export AWS_ACCESS_KEY_ID="your-access-key"
+export AWS_SECRET_ACCESS_KEY="your-secret-key"
+export AWS_REGION="us-east-1"' title="Copy">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3 class="guide-title">
+      <span class="guide-number">4</span>
+      Verify SES Domain or Email
+    </h3>
+    <div class="guide-content">
+      <p>SES requires verification before sending. Choose one:</p>
+      <ul class="guide-list">
+        <li><strong>Verify a domain</strong> (recommended for production) - Add DNS records</li>
+        <li><strong>Verify an email</strong> (quick for testing) - Click confirmation link</li>
+      </ul>
+      <ol class="guide-steps">
+        <li>Go to <a href="https://console.aws.amazon.com/ses" target="_blank">SES Console</a></li>
+        <li>Click <strong>Verified identities</strong> → <strong>Create identity</strong></li>
+        <li>Choose <strong>Email address</strong> or <strong>Domain</strong></li>
+        <li>Follow the verification steps</li>
+      </ol>
+      <div class="guide-info">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <span>New SES accounts are in <strong>sandbox mode</strong>. You can only send to verified emails. <a href="https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html" target="_blank">Request production access</a> to send to anyone.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3 class="guide-title">
+      <span class="guide-number">5</span>
+      Run Terraform
+    </h3>
+    <div class="guide-content">
+      <p>Deploy the infrastructure:</p>
+      <div class="code-block">
+        <pre># Clone and enter terraform directory
+cd terraform
+
+# Copy and edit configuration
+cp terraform.tfvars.example terraform.tfvars
+# Edit terraform.tfvars with your values:
+#   - project_name = "myapp"
+#   - aws_region = "us-east-1"
+#   - webhook_url = "https://myapp.com/ses_webhooks"
+
+# Initialize and deploy
+terraform init
+terraform plan      # Review what will be created
+terraform apply     # Type 'yes' to confirm
+
+# Get credentials for your Rails app
+terraform output aws_access_key_id
+terraform output -raw aws_secret_access_key</pre>
+        <button class="copy-btn" data-copy="cd terraform && cp terraform.tfvars.example terraform.tfvars && terraform init && terraform plan" title="Copy">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3 class="guide-title">
+      <span class="guide-number">6</span>
+      Configure Rails App
+    </h3>
+    <div class="guide-content">
+      <p>Add the credentials to your Rails app:</p>
+      <div class="code-block">
+        <pre># .env (or Rails credentials)
+AWS_ACCESS_KEY_ID=AKIA...         # From terraform output
+AWS_SECRET_ACCESS_KEY=xxx...       # From terraform output
+AWS_REGION=us-east-1
+AWS_SES_CONFIGURATION_SET=sincerely-events</pre>
+        <button class="copy-btn" data-copy="AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_REGION=us-east-1
+AWS_SES_CONFIGURATION_SET=sincerely-events" title="Copy">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-section">
+    <h3 class="guide-title">
+      <span class="guide-number">7</span>
+      Resources Created
+    </h3>
+    <div class="guide-content">
+      <p>The Terraform module creates:</p>
+      <table class="guide-table">
+        <tr>
+          <td><strong>SES Configuration Set</strong></td>
+          <td>Tracks email events (delivery, bounce, open, click)</td>
+        </tr>
+        <tr>
+          <td><strong>SNS Topic</strong></td>
+          <td>Receives events from SES</td>
+        </tr>
+        <tr>
+          <td><strong>SNS Subscription</strong></td>
+          <td>Forwards events to your webhook URL</td>
+        </tr>
+        <tr>
+          <td><strong>IAM User</strong></td>
+          <td>Credentials for sending emails (ses:SendRawEmail)</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+  .guide-section {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .guide-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .guide-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 1rem;
+  }
+  .guide-number {
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .guide-content {
+    padding-left: 2.5rem;
+  }
+  .guide-content p {
+    margin-bottom: 0.75rem;
+    color: var(--gray-700);
+    font-size: 0.875rem;
+  }
+  .guide-list {
+    margin: 0.75rem 0;
+    padding-left: 1.25rem;
+  }
+  .guide-list li {
+    margin-bottom: 0.5rem;
+    color: var(--gray-700);
+    font-size: 0.875rem;
+  }
+  .guide-steps {
+    margin: 0.75rem 0;
+    padding-left: 1.25rem;
+  }
+  .guide-steps li {
+    margin-bottom: 0.625rem;
+    color: var(--gray-700);
+    font-size: 0.875rem;
+  }
+  .guide-warning, .guide-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+  }
+  .guide-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border-left: 3px solid #f59e0b;
+  }
+  .guide-info {
+    background: var(--gray-50);
+    color: var(--text-secondary);
+    border-left: 3px solid var(--primary);
+  }
+  .guide-warning svg, .guide-info svg {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+  .guide-warning a, .guide-info a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  .code-block-inline {
+    margin: 0.75rem 0;
+  }
+  .guide-table {
+    width: 100%;
+    font-size: 0.8125rem;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+  }
+  .guide-table tr {
+    border-bottom: 1px solid var(--border-color);
+  }
+  .guide-table tr:last-child {
+    border-bottom: none;
+  }
+  .guide-table td {
+    padding: 0.625rem 0;
+    color: var(--gray-700);
+  }
+  .guide-table td:first-child {
+    width: 180px;
+    color: var(--gray-900);
+  }
+</style>
+
+<!-- Links Section -->
+<div class="card">
+  <h2>Links</h2>
+
+  <div class="links-grid">
+    <a href="<%= AppConfig::ENGINE_PATH %>" class="link-card">
+      <div class="link-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">Dashboard</div>
+        <div class="link-description">Manage templates, send emails, view analytics</div>
+      </div>
+    </a>
+
+    <a href="<%= AppConfig::LINKS[:landing_page] %>" target="_blank" class="link-card">
+      <div class="link-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">Landing Page</div>
+        <div class="link-description">Features, pricing, and getting started</div>
+      </div>
+    </a>
+
+    <a href="<%= AppConfig::LINKS[:github] %>" target="_blank" class="link-card">
+      <div class="link-icon">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">GitHub</div>
+        <div class="link-description">Source code and issues</div>
+      </div>
+    </a>
+
+    <a href="<%= AppConfig::LINKS[:rubygems] %>" target="_blank" class="link-card">
+      <div class="link-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">RubyGems</div>
+        <div class="link-description">Install via gem install sincerely</div>
+      </div>
+    </a>
+
+    <a href="<%= AppConfig::LINKS[:terraform] %>" target="_blank" class="link-card">
+      <div class="link-icon">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">AWS Terraform</div>
+        <div class="link-description">Infrastructure as Code for SES/SNS setup</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>Sincerely v1.0.0 &bull; MIT License</p>
+</div>
+
+<script>
+  // Copy button functionality
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var text = this.getAttribute('data-copy');
+      navigator.clipboard.writeText(text).then(function() {
+        btn.classList.add('copied');
+        btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+        setTimeout(function() {
+          btn.classList.remove('copied');
+          btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>';
+        }, 2000);
+      });
+    });
+  });
+
+  // Tabs functionality
+  document.querySelectorAll('.snippet-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.snippet-tab').forEach(function(t) {
+        t.classList.remove('active');
+      });
+      document.querySelectorAll('.snippet-content').forEach(function(c) {
+        c.classList.add('hidden');
+      });
+      this.classList.add('active');
+      var tabId = this.getAttribute('data-tab');
+      document.getElementById('snippet-' + tabId).classList.remove('hidden');
+    });
+  });
+</script>
