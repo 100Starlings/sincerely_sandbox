@@ -3,6 +3,9 @@
 class VerificationsController < ApplicationController
   include SesClient
 
+  before_action :authenticate_user!, only: [:verify_additional_email]
+  before_action :require_local_mode, only: [:verify_additional_email]
+
   def pending
     @email = params[:email]
     @user = User.find_by(email: @email) if @email.present?
@@ -29,6 +32,30 @@ class VerificationsController < ApplicationController
     end
   end
 
+  # Verify additional emails in SES (local mode only)
+  # This allows sending to more recipients without creating accounts
+  def verify_additional_email
+    email = params[:email]&.downcase&.strip
+
+    if email.blank?
+      redirect_to root_path, alert: "Email is required."
+      return
+    end
+
+    unless email.match?(URI::MailTo::EMAIL_REGEXP)
+      redirect_to root_path, alert: "Invalid email format."
+      return
+    end
+
+    begin
+      ses_client.verify_email_identity(email_address: email)
+      redirect_to root_path, notice: "Verification email sent to #{email}. Check inbox to confirm."
+    rescue Aws::SES::Errors::ServiceError => e
+      Rails.logger.error("SES verify_email_identity failed for #{email}: #{e.message}")
+      redirect_to root_path, alert: "Failed to send verification: #{e.message}"
+    end
+  end
+
   private
 
   def check_verification_status(user)
@@ -45,4 +72,9 @@ class VerificationsController < ApplicationController
     # Don't raise - let the user retry later
   end
 
+  def require_local_mode
+    unless ENV["SANDBOX_MODE"] == "local"
+      redirect_to root_path, alert: "This feature is only available in local mode."
+    end
+  end
 end

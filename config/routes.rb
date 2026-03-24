@@ -8,6 +8,7 @@ Rails.application.routes.draw do
   # AWS SES email verification
   get  "verification/pending", to: "verifications#pending", as: :pending_verification
   post "verification/check",   to: "verifications#check_status", as: :check_verification
+  post "verification/additional", to: "verifications#verify_additional_email", as: :verify_additional_email
 
   # Sincerely dashboard
   mount Sincerely::Engine, at: '/sincerely'
