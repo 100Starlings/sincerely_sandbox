@@ -13,6 +13,353 @@
   </div>
 </div>
 
+<% if user_signed_in? %>
+<!-- Your Account -->
+<div class="card">
+  <h2>Your Account</h2>
+  <p class="section-description">Your sandbox account information and usage.</p>
+
+  <div class="account-grid">
+    <div class="account-box">
+      <div class="account-header">
+        <div class="account-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+        </div>
+        <h3 class="account-email"><%= current_user.email %></h3>
+        <span class="account-status <%= current_user.verified? ? 'status-verified' : 'status-pending' %>">
+          <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= current_user.verified? ? 'M5 13l4 4L19 7' : 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' %>"></path></svg>
+          <%= current_user.verified? ? 'Verified' : 'Pending' %>
+        </span>
+      </div>
+      <div class="account-usage">
+        <div class="usage-label">
+          <span>Emails sent today</span>
+          <span class="usage-count"><%= @emails_sent_today %> / <%= @daily_limit %></span>
+        </div>
+        <div class="usage-bar">
+          <div class="usage-progress" style="width: <%= (@emails_sent_today.to_f / @daily_limit * 100).clamp(0, 100) %>%"></div>
+        </div>
+      </div>
+    </div>
+
+    <% if @local_mode %>
+    <div class="account-box account-box-verify">
+      <div class="account-header">
+        <div class="account-icon account-icon-verify">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+        </div>
+        <h3>Verify Additional Email</h3>
+      </div>
+      <p class="account-description">In SES sandbox mode, you can only send to verified emails. Add more recipients here.</p>
+      <%= form_tag verify_additional_email_path, method: :post, class: "verify-form" do %>
+        <div class="verify-input-group">
+          <%= email_field_tag :email, nil, placeholder: "recipient@example.com", class: "verify-input", required: true %>
+          <%= submit_tag "Send Verification", class: "btn btn-primary btn-small" %>
+        </div>
+      <% end %>
+    </div>
+    <% end %>
+  </div>
+</div>
+
+<style>
+  .account-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .account-box {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    border-top: 3px solid var(--primary);
+  }
+  .account-box-verify {
+    border-top-color: #10b981;
+  }
+  .account-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    min-width: 0;
+  }
+  .account-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    background: #ffe4e6;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+  .account-icon-verify {
+    background: #d1fae5;
+    color: #059669;
+  }
+  .account-header h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin: 0;
+  }
+  .account-email {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    flex: 1;
+  }
+  .account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+  }
+  .status-verified {
+    color: #059669;
+    background: #d1fae5;
+  }
+  .status-pending {
+    color: #d97706;
+    background: #fef3c7;
+  }
+  .account-usage {
+    margin-top: 1rem;
+  }
+  .usage-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+  }
+  .usage-count {
+    font-weight: 600;
+    color: var(--gray-700);
+  }
+  .usage-bar {
+    height: 6px;
+    background: var(--gray-200);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .usage-progress {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+  .account-description {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin: 0 0 1rem 0;
+  }
+  .verify-form {
+    margin: 0;
+  }
+  .verify-input-group {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .verify-input {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    font-family: inherit;
+  }
+  .verify-input:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
+  }
+  .btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+</style>
+<% end %>
+
+<!-- Sandbox Modes -->
+<div class="card">
+  <h2>Sandbox Modes</h2>
+  <p class="section-description">Choose the mode that fits your use case. Both modes require authentication and AWS SES verification.</p>
+
+  <div class="modes-grid">
+    <div class="mode-box mode-local">
+      <div class="mode-header">
+        <div class="mode-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+        </div>
+        <h3>Local Mode</h3>
+      </div>
+      <p class="mode-description">For local development and testing</p>
+      <div class="code-block code-block-small">
+        <code>SANDBOX_MODE=local</code>
+      </div>
+      <ul class="mode-features">
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> See all notifications and events</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Verify additional emails for testing</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> No data filtering applied</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Best for: solo development</li>
+      </ul>
+    </div>
+
+    <div class="mode-box mode-public">
+      <div class="mode-header">
+        <div class="mode-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        <h3>Public Mode</h3>
+        <span class="mode-badge">Default</span>
+      </div>
+      <p class="mode-description">For shared/public deployments</p>
+      <div class="code-block code-block-small">
+        <code>SANDBOX_MODE=</code><span class="code-comment">(unset or not "local")</span>
+      </div>
+      <ul class="mode-features">
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Users only see their own data</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Privacy protections enabled</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Data filtered by recipient</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Best for: shared deployments</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="modes-note">
+    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    <span>Both modes require Devise authentication and AWS SES email verification. The difference is data visibility and extra features. See the <a href="#" onclick="document.querySelector('[data-tab=aws]').click(); return false;">AWS Setup</a> section below.</span>
+  </div>
+</div>
+
+<style>
+  .modes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .mode-box {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+  }
+  .mode-local {
+    border-top: 3px solid #10b981;
+  }
+  .mode-public {
+    border-top: 3px solid var(--primary);
+  }
+  .mode-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .mode-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    background: var(--gray-100);
+    color: var(--gray-600);
+  }
+  .mode-local .mode-icon {
+    background: #d1fae5;
+    color: #059669;
+  }
+  .mode-public .mode-icon {
+    background: #ffe4e6;
+    color: var(--primary);
+  }
+  .mode-header h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin: 0;
+  }
+  .mode-badge {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    background: var(--primary);
+    color: white;
+    border-radius: 0.25rem;
+    margin-left: auto;
+  }
+  .mode-description {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+  .code-block-small {
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .code-block-small code {
+    font-size: 0.8125rem;
+  }
+  .code-comment {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+  }
+  .mode-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .mode-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--gray-700);
+    padding: 0.375rem 0;
+  }
+  .mode-local .mode-features svg {
+    color: #10b981;
+  }
+  .mode-public .mode-features svg {
+    color: var(--primary);
+  }
+  .modes-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--gray-50);
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+  .modes-note svg {
+    flex-shrink: 0;
+  }
+  .modes-note a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  .modes-note a:hover {
+    text-decoration: underline;
+  }
+</style>
+
 <!-- Quick Start -->
 <div class="card">
   <h2>Quick Start</h2>
