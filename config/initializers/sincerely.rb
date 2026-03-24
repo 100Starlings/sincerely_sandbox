@@ -1,28 +1,38 @@
 # Sincerely Configuration
 # ======================
+#
+# SANDBOX_MODE controls data filtering:
+# - "local": No filtering, see all notifications/events (for local development)
+# - anything else or unset: Filter by user email (for public deployment)
+#
+# Authentication is required in both modes.
 
-# Authentication
-# Protect the dashboard with Devise authentication
+LOCAL_MODE = ENV["SANDBOX_MODE"] == "local"
+
+# Authentication - required in both modes
 Sincerely.authenticate_with = -> {
   unless user_signed_in?
     redirect_to main_app.new_user_session_path, alert: "Please login to access the dashboard"
   end
 }
 
-# Return navigation
-# Shows a discrete footer link to navigate back to the host app
-Sincerely.config.return_url = "/"
-Sincerely.config.return_label = "Back to Sandbox"
-
 # Logout configuration
-# Shows a logout button in the navigation when authentication is configured
 Sincerely.config.logout_url = "/users/sign_out"
 Sincerely.config.logout_label = "Logout"
 
-# Notification filtering
-# Users can only see notifications sent to their own email address
-Sincerely.config.filter_notifications_by = -> {
-  if current_user.present?
-    { recipient: current_user.email }
-  end
-}
+# Data filtering
+if LOCAL_MODE
+  # Local mode: See all notifications and events
+  Sincerely.config.filter_notifications_by = nil
+else
+  # Public mode: Users only see their own notifications
+  Sincerely.config.filter_notifications_by = -> {
+    if current_user.present?
+      { recipient: current_user.email }
+    end
+  }
+end
+
+# Return navigation
+Sincerely.config.return_url = "/"
+Sincerely.config.return_label = "Back to Sandbox"

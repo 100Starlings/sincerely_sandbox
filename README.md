@@ -29,6 +29,10 @@ bundle install
 # Setup database
 rails db:create db:migrate
 
+# Configure environment
+cp .env.example .env
+# Edit .env with your AWS credentials
+
 # Start the server
 rails server
 ```
@@ -63,7 +67,7 @@ The sandbox uses Devise with AWS SES email verification:
 2. **Verify** - AWS sends a verification email to your address
 3. **Login** - Access the dashboard after verification
 
-This ensures users can only send test emails to their own verified addresses.
+This flow is required in both local and public modes.
 
 ### Developer Hub
 
@@ -71,6 +75,7 @@ The landing page provides:
 - Quick start guide with copy-paste code snippets
 - AWS setup instructions
 - Webhook configuration examples
+- Your account info and email usage
 
 ### Sincerely Dashboard
 
@@ -81,6 +86,39 @@ Access the full Sincerely engine at `/sincerely`:
 - **Engagement Events** - Opens, clicks, complaints
 - **Templates** - Create and manage email templates
 - **Send** - Send emails directly from the UI
+
+## Sandbox Modes
+
+The sandbox can run in two modes, controlled by the `SANDBOX_MODE` environment variable.
+
+Authentication is **required in both modes**. The difference is data visibility and extra features.
+
+### Local Mode (`SANDBOX_MODE=local`)
+
+```bash
+# .env
+SANDBOX_MODE=local
+AWS_ACCESS_KEY_ID=your_key
+AWS_SECRET_ACCESS_KEY=your_secret
+AWS_REGION=us-east-1
+```
+
+- See **all** notifications and events (no filtering)
+- Verify additional emails for testing (without creating accounts)
+- Best for: Local development and testing
+
+### Public Mode (default)
+
+```bash
+# .env (SANDBOX_MODE unset or not "local")
+AWS_ACCESS_KEY_ID=your_key
+AWS_SECRET_ACCESS_KEY=your_secret
+AWS_REGION=us-east-1
+```
+
+- Users only see **their own** notifications and events
+- Privacy protections enabled
+- Best for: Shared/public deployments
 
 ## Architecture
 
