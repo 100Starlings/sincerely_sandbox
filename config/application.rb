@@ -38,5 +38,9 @@ module SincerelySandbox
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Set Current.user for all requests (including engine controllers)
+    require_relative "../app/middleware/current_user_middleware"
+    config.middleware.insert_after Warden::Manager, CurrentUserMiddleware
   end
 end

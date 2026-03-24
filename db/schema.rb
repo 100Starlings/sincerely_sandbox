@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_19_100002) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_19_100003) do
   create_table "notification_templates", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "html_content"
@@ -37,7 +37,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_19_100002) do
     t.datetime "sent_at"
     t.string "template_id"
     t.datetime "updated_at", null: false
+    t.integer "user_id"
     t.index ["recipient"], name: "index_notifications_on_recipient"
+    t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
   create_table "sincerely_delivery_events", force: :cascade do |t|
@@ -84,4 +86,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_19_100002) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["ses_verification_status"], name: "index_users_on_ses_verification_status"
   end
+
+  add_foreign_key "notifications", "users"
 end
