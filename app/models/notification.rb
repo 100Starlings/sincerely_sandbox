@@ -4,7 +4,22 @@ class Notification < ApplicationRecord
   belongs_to :user, optional: true
 
   before_create :assign_current_user
-  after_commit :increment_user_email_count, on: :update, if: :just_sent?
+  validate :check_send_limits, on: :create
+
+  # App-wide rate limiting
+  def self.app_emails_sent_last_24h
+    where("created_at >= ?", 24.hours.ago)
+      .where.not(delivery_state: "draft")
+      .count
+  end
+
+  def self.app_daily_limit
+    ENV.fetch("APP_DAILY_EMAIL_LIMIT", 200).to_i
+  end
+
+  def self.app_daily_limit_exceeded?
+    app_emails_sent_last_24h >= app_daily_limit
+  end
 
   private
 
@@ -12,14 +27,23 @@ class Notification < ApplicationRecord
     self.user ||= Current.user
   end
 
-  # Email was sent when it transitions from "draft" to any other state
-  def just_sent?
-    saved_change_to_delivery_state? &&
-      delivery_state_before_last_save == "draft" &&
-      delivery_state != "draft"
-  end
+  def check_send_limits
+    # Check app-wide limit first
+    if self.class.app_daily_limit_exceeded?
+      errors.add(:base, "Sandbox daily limit reached (#{self.class.app_daily_limit} emails/day). Try again tomorrow.")
+      return
+    end
 
-  def increment_user_email_count
-    user&.increment_email_count!
+    # User-specific checks
+    return unless user
+
+    unless user.verified?
+      errors.add(:base, "Your email is not verified. Please verify it before sending.")
+      return
+    end
+
+    if user.daily_limit_exceeded?
+      errors.add(:base, "Your daily limit reached (#{user.daily_limit} emails/day). Try again later.")
+    end
   end
 end

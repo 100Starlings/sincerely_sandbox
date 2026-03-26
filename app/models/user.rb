@@ -7,28 +7,19 @@ class User < ApplicationRecord
 
   validates :email, presence: true, uniqueness: { case_sensitive: false }
 
-  # Rate limiting for daily email sends
-  def reset_daily_counter_if_needed
-    if last_reset_date.nil? || last_reset_date < Date.current
-      update(emails_sent_today: 0, last_reset_date: Date.current)
-    end
+  # Query-based rate limiting (uses actual notification data)
+  def emails_sent_last_24h
+    Notification.where(user: self)
+                .where("created_at >= ?", 24.hours.ago)
+                .where.not(delivery_state: "draft")
+                .count
   end
 
   def daily_limit
-    ENV.fetch('USER_DAILY_EMAIL_LIMIT', 10).to_i
+    ENV.fetch("USER_DAILY_EMAIL_LIMIT", 10).to_i
   end
 
   def daily_limit_exceeded?
-    reset_daily_counter_if_needed
-    emails_sent_today >= daily_limit
-  end
-
-  def increment_email_count!
-    reset_daily_counter_if_needed
-    increment!(:emails_sent_today)
-  end
-
-  def can_send_emails?
-    verified? && !daily_limit_exceeded?
+    emails_sent_last_24h >= daily_limit
   end
 end
