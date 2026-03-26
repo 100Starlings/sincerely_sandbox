@@ -8,9 +8,9 @@ class User < ApplicationRecord
   validates :email, presence: true, uniqueness: { case_sensitive: false }
 
   # Query-based rate limiting (uses actual notification data)
-  def emails_sent_last_24h
+  def emails_sent_today
     Notification.where(user: self)
-                .where("created_at >= ?", 24.hours.ago)
+                .where("created_at >= ?", Time.current.beginning_of_day)
                 .where.not(delivery_state: "draft")
                 .count
   end
@@ -20,6 +20,6 @@ class User < ApplicationRecord
   end
 
   def daily_limit_exceeded?
-    emails_sent_last_24h >= daily_limit
+    emails_sent_today >= daily_limit
   end
 end
