@@ -4,13 +4,4 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
-
-  # Set current user for models to access
-  before_action :set_current_user
-
-  private
-
-  def set_current_user
-    Current.user = current_user if defined?(current_user)
-  end
 end
