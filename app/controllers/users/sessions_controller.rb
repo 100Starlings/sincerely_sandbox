@@ -6,7 +6,7 @@ class Users::SessionsController < Devise::SessionsController
     user = User.find_by(email: email)
 
     if user&.pending?
-      flash[:alert] = "Please verify your email first. Check your inbox for the AWS verification email."
+      flash[:alert] = "Please verify your email first. If you don't have the AWS verification email, click Check Status."
       redirect_to pending_verification_path(email: user.email)
       return
     end

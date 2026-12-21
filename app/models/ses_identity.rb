@@ -20,9 +20,16 @@ class SesIdentity
     call_ses { |client| client.verify_email_identity(email_address: @email) }
   end
 
-  # Returns :verified or :pending.
+  # Returns :verified, :pending or :requested. Asks for the verification when there is none in
+  # progress: the account may have been created with Mailjet, or its request may have expired.
   def check_verification
-    verification_status == "Success" ? :verified : :pending
+    case verification_status
+    when "Success" then :verified
+    when "Pending" then :pending
+    else
+      request_verification
+      :requested
+    end
   end
 
   private

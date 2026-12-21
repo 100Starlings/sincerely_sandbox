@@ -18,6 +18,8 @@ class VerificationsController < ApplicationController
     case user.check_verification
     when :verified
       redirect_to new_user_session_path, notice: "Email verified! You can now login."
+    when :requested
+      redirect_to_pending user, notice: "AWS is sending a verification email. Please check your inbox."
     when :pending
       redirect_to_pending user, alert: "Email not verified yet. Please check your inbox."
     end
