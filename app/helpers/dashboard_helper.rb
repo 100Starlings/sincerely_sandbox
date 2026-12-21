@@ -7,6 +7,7 @@ module DashboardHelper
     mailjet: "Mailjet",
     sms: "SMS",
     webhook: "Webhooks",
+    errors: "Errors",
     events: "Failure Events",
     status: "Check Status",
     auth: "Authentication"

@@ -1,0 +1,12 @@
+<%= render layout: "dashboard/code_block" do %>
+# With Mailjet and SMS, the error tells whether the delivery is worth retrying.
+# With Amazon SES, deliver raises the aws-sdk-sesv2 errors.
+class DeliverNotificationJob &lt; ApplicationJob
+  retry_on Sincerely::DeliveryError::Transient, wait: :polynomially_longer
+  discard_on Sincerely::DeliveryError::Permanent
+
+  def perform(notification)
+    notification.deliver
+  end
+end
+<% end %>
