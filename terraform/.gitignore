@@ -10,8 +10,7 @@ crash.*.log
 .terraform/
 
 # .tfvars files may contain sensitive data
-terraform.tfvars
-*.auto.tfvars
+*.tfvars
 
 # Override files
 override.tf

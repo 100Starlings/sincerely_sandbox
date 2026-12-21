@@ -138,7 +138,7 @@ To request production access:
 
 ## Security Notes
 
-- **Never commit** `terraform.tfvars` (it's gitignored)
+- **Never commit** `.tfvars` files (they're gitignored)
 - **Never commit** `.tfstate` files (contain secrets)
 - IAM policy uses minimal permissions (sending emails and verifying addresses in SES)
 - Consider using IAM roles instead of access keys in production
