@@ -4,6 +4,7 @@ module DashboardHelper
     send: "Send Email",
     ses: "SES Config",
     aws: "AWS Setup",
+    mailjet: "Mailjet",
     webhook: "Webhooks",
     events: "Failure Events",
     status: "Check Status",

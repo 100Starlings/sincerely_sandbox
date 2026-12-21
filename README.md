@@ -12,7 +12,7 @@ The Sincerely Sandbox is a companion application that helps you:
 
 - **Learn** how to integrate Sincerely into your Rails app
 - **Explore** the engine's dashboard and features
-- **Test** AWS SES integration with Terraform infrastructure
+- **Test** Amazon SES, with Terraform infrastructure, or Mailjet
 
 > This is NOT a production application. It's a development tool for understanding and testing Sincerely.
 
@@ -31,13 +31,23 @@ rails db:create db:migrate
 
 # Configure environment
 cp .env.example .env
-# Edit .env with your AWS credentials
+# Edit .env: choose the email provider and set its credentials
 
 # Start the server
 rails server
 ```
 
 Visit `http://localhost:3000` to access the sandbox.
+
+## Email Provider
+
+`EMAIL_PROVIDER` chooses the provider when the app boots. Restart the server after changing it.
+
+| | `ses` (default) | `mailjet` |
+|---|---|---|
+| Modes | Local and public | Local only: requires `SANDBOX_MODE=local` |
+
+The app does not start with an unknown provider, or with Mailjet outside local mode.
 
 ## AWS Configuration
 
@@ -59,6 +69,21 @@ To send real emails via Amazon SES:
 
 4. Set `AWS_SES_CONFIGURATION_SET` and `AWS_SNS_TOPIC_ARN` in `.env`. With Terraform, get both from `terraform output sincerely_config`. Without the topic ARN, the webhook rejects every event and notifications stay in `draft`.
 
+## Mailjet Configuration
+
+1. Set in `.env`:
+   ```bash
+   SANDBOX_MODE=local
+   EMAIL_PROVIDER=mailjet
+   MAILJET_API_KEY=your_api_key
+   MAILJET_SECRET_KEY=your_secret_key
+   MAILJET_WEBHOOK_USERNAME=choose_a_username
+   MAILJET_WEBHOOK_PASSWORD=choose_a_password
+   ```
+   Accounts in the US region also need `MAILJET_API_URL=https://api.us.mailjet.com`.
+
+2. In Mailjet, validate the sender address or domain, and use it as the sender of your templates.
+
 ## Features
 
 ### Authentication
@@ -77,7 +102,7 @@ The landing page provides:
 - Quick start guide with copy-paste code snippets
 - AWS setup instructions
 - Webhook configuration examples
-- Your account info and email usage
+- Your account info, email provider and daily usage
 
 ### Sincerely Dashboard
 
@@ -107,6 +132,7 @@ AWS_REGION=us-east-1
 
 - See **all** notifications and events (no filtering)
 - Verify additional emails for testing (without creating accounts)
+- Can use Mailjet
 - Best for: Local development and testing
 
 ### Public Mode (default)

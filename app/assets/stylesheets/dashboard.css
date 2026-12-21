@@ -74,6 +74,10 @@
   color: #d97706;
   background: #fef3c7;
 }
+.status-provider {
+  color: var(--gray-700);
+  background: var(--gray-100);
+}
 .account-usage {
   margin-top: 1rem;
 }

@@ -2,6 +2,15 @@ defaults: &defaults
   notification_model_name: Notification
   delivery_methods:
     email:
+<% if ENV['EMAIL_PROVIDER'] == 'mailjet' %>
+      delivery_system: Sincerely::DeliverySystems::EmailMailjet
+      options:
+        api_key: <%= ENV['MAILJET_API_KEY'].to_json %>
+        secret_key: <%= ENV['MAILJET_SECRET_KEY'].to_json %>
+        webhook_username: <%= ENV['MAILJET_WEBHOOK_USERNAME'].to_json %>
+        webhook_password: <%= ENV['MAILJET_WEBHOOK_PASSWORD'].to_json %>
+        api_url: <%= ENV['MAILJET_API_URL'].to_json %>
+<% else %>
       delivery_system: Sincerely::DeliverySystems::EmailAwsSes
       options:
         region: <%= ENV['AWS_REGION'] %>
@@ -9,6 +18,8 @@ defaults: &defaults
         secret_access_key: <%= ENV['AWS_SECRET_ACCESS_KEY'] %>
         configuration_set_name: <%= ENV['AWS_SES_CONFIGURATION_SET'] %>
         topic_arn: <%= ENV['AWS_SNS_TOPIC_ARN'] %>
+<% end %>
+
 test:
   <<: *defaults
 

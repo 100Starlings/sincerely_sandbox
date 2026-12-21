@@ -1,0 +1,21 @@
+<%= render layout: "dashboard/code_block" do %>
+# config/sincerely.yml
+defaults: &defaults
+  notification_model_name: Notification
+  delivery_methods:
+    email:
+      delivery_system: Sincerely::DeliverySystems::EmailMailjet
+      options:
+        api_key: &lt;%= ENV['MAILJET_API_KEY'].to_json %&gt;
+        secret_key: &lt;%= ENV['MAILJET_SECRET_KEY'].to_json %&gt;
+        webhook_username: &lt;%= ENV['MAILJET_WEBHOOK_USERNAME'].to_json %&gt;
+        webhook_password: &lt;%= ENV['MAILJET_WEBHOOK_PASSWORD'].to_json %&gt;
+
+# Generate the webhook controller and its route
+# rails g sincerely:mailjet_webhook_controller MailjetWebhooks
+
+# In Mailjet, open the event notification settings (Event API) and set this URL for the
+# sent, open, click, bounce, blocked and spam events, with Group Events on.
+# URL-encode the password if it has special characters:
+# https://USERNAME:PASSWORD@your-app.example.com/mailjet_webhooks
+<% end %>

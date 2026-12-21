@@ -19,9 +19,38 @@ module AppConfig
   # Engine configuration
   ENGINE_PATH = "/sincerely"
 
+  EMAIL_PROVIDERS = { "ses" => "Amazon SES", "mailjet" => "Mailjet" }.freeze
+
   class << self
     def local_mode?
       ENV["SANDBOX_MODE"] == "local"
+    end
+
+    def email_provider
+      ENV["EMAIL_PROVIDER"].presence || "ses"
+    end
+
+    def email_provider_name
+      EMAIL_PROVIDERS.fetch(email_provider)
+    end
+
+    def ses?
+      email_provider == "ses"
+    end
+
+    def mailjet?
+      email_provider == "mailjet"
+    end
+
+    # Stops the boot when the environment asks for something the sandbox does not support.
+    def validate!
+      unless EMAIL_PROVIDERS.key?(email_provider)
+        raise ArgumentError, "Unknown EMAIL_PROVIDER #{email_provider.inspect}. Use: #{EMAIL_PROVIDERS.keys.join(", ")}."
+      end
+
+      if mailjet? && !local_mode?
+        raise ArgumentError, "EMAIL_PROVIDER=mailjet is only available in local mode. Set SANDBOX_MODE=local too."
+      end
     end
   end
 end

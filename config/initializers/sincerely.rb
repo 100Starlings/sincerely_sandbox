@@ -6,6 +6,10 @@
 # - anything else or unset: Filter by user email (for public deployment)
 #
 # Authentication is required in both modes.
+#
+# EMAIL_PROVIDER chooses the email provider: "ses" (default) or "mailjet" (local mode only).
+
+AppConfig.validate!
 
 # Authentication - required in both modes
 Sincerely.authenticate_with = -> {
