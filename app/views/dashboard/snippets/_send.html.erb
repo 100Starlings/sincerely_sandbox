@@ -1,0 +1,20 @@
+<%= render layout: "dashboard/code_block" do %>
+# Send email from a background job or service
+# Templates are created via the dashboard UI
+
+template = Sincerely::Templates::EmailLiquidTemplate.find_by!(name: "welcome")
+
+notification = Notification.create!(
+  recipient: user.email,
+  notification_type: "email",
+  template: template,
+  delivery_options: {
+    template_data: {
+      name: user.name,
+      confirmation_url: confirmation_url(user)
+    }
+  }
+)
+
+notification.deliver
+<% end %>

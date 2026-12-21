@@ -1,0 +1,10 @@
+<%# A card of the Links section. Use it as a layout: the block is the icon. %>
+<%= link_to url, class: "link-card", target: local_assigns[:target] do %>
+  <div class="link-icon">
+    <%= yield %>
+  </div>
+  <div class="link-text">
+    <div class="link-title"><%= title %></div>
+    <div class="link-description"><%= description %></div>
+  </div>
+<% end %>

@@ -1,0 +1,16 @@
+<%= render layout: "dashboard/code_block" do %>
+# Check notification status in your app
+notification = Notification.find(123)
+
+notification.delivery_state  # => "delivered"
+notification.delivered?      # => true
+notification.opened?         # => false
+notification.bounced?        # => false
+
+# Query by state
+Notification.where(delivery_state: "bounced")
+
+# State machine flow:
+# draft -> accepted -> delivered -> opened -> clicked
+#              \-> rejected / bounced / complained
+<% end %>

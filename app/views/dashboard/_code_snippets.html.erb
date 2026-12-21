@@ -1,0 +1,16 @@
+<div class="card">
+  <h2>Code Snippets</h2>
+  <p class="section-description">Programmatic usage for background jobs and integrations.</p>
+
+  <div class="snippets-tabs">
+    <% DashboardHelper::SNIPPETS.each_with_index do |(name, title), index| %>
+      <button class="<%= class_names("snippet-tab", active: index.zero?) %>" data-tab="<%= name %>"><%= title %></button>
+    <% end %>
+  </div>
+
+  <% DashboardHelper::SNIPPETS.each_key.with_index do |name, index| %>
+    <div class="<%= class_names("snippet-content", hidden: index.positive?) %>" id="snippet-<%= name %>">
+      <%= render "dashboard/snippets/#{name}" %>
+    </div>
+  <% end %>
+</div>

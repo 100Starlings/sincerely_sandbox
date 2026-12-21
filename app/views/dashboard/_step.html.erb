@@ -1,0 +1,8 @@
+<%# A numbered step. Use it as a layout, with number: and title:. %>
+<div class="step">
+  <div class="step-number"><%= number %></div>
+  <div class="step-content">
+    <div class="step-title"><%= title %></div>
+    <%= yield %>
+  </div>
+</div>

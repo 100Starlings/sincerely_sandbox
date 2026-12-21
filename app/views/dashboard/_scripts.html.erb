@@ -1,0 +1,31 @@
+<script>
+  // Copy button functionality
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var text = this.getAttribute('data-copy');
+      navigator.clipboard.writeText(text).then(function() {
+        btn.classList.add('copied');
+        btn.innerHTML = '<%= icon :check %>';
+        setTimeout(function() {
+          btn.classList.remove('copied');
+          btn.innerHTML = '<%= icon :copy %>';
+        }, 2000);
+      });
+    });
+  });
+
+  // Tabs functionality
+  document.querySelectorAll('.snippet-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.snippet-tab').forEach(function(t) {
+        t.classList.remove('active');
+      });
+      document.querySelectorAll('.snippet-content').forEach(function(c) {
+        c.classList.add('hidden');
+      });
+      this.classList.add('active');
+      var tabId = this.getAttribute('data-tab');
+      document.getElementById('snippet-' + tabId).classList.remove('hidden');
+    });
+  });
+</script>

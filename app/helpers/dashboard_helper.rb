@@ -1,0 +1,15 @@
+module DashboardHelper
+  # Tabs of the Code Snippets card, in order. Each one renders dashboard/snippets/_<name>.
+  SNIPPETS = {
+    send: "Send Email",
+    aws: "AWS Setup",
+    webhook: "Webhooks",
+    status: "Check Status",
+    auth: "Authentication"
+  }.freeze
+
+  # Opens a tab of the Code Snippets card.
+  def snippet_link(name)
+    link_to SNIPPETS.fetch(name), "#", onclick: "document.querySelector('[data-tab=#{name}]').click(); return false;"
+  end
+end

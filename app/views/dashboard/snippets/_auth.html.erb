@@ -1,0 +1,28 @@
+<%= render layout: "dashboard/code_block" do %>
+# config/initializers/sincerely.rb
+# Option 1: Session-based auth (like this sandbox)
+Sincerely.authenticate_with = -> {
+  unless session[:authenticated]
+    redirect_to main_app.login_path, alert: "Please login"
+  end
+}
+<% end %>
+
+<%= render layout: "dashboard/code_block" do %>
+# config/initializers/sincerely.rb
+# Option 2: With Devise
+Sincerely.authenticate_with = -> {
+  authenticate_user!
+  redirect_to "/" unless current_user.admin?
+}
+<% end %>
+
+<%= render layout: "dashboard/code_block" do %>
+# config/initializers/sincerely.rb
+# Option 3: HTTP Basic Auth
+Sincerely.authenticate_with = -> {
+  authenticate_or_request_with_http_basic do |user, pass|
+    user == ENV["ADMIN_USER"] && pass == ENV["ADMIN_PASS"]
+  end
+}
+<% end %>
