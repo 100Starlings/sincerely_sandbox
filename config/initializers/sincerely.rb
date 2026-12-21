@@ -11,10 +11,14 @@
 
 AppConfig.validate!
 
-# Authentication - required in both modes
+# Authentication - required in both modes. The verification is checked here too, not only at
+# sign-in: a session started with Mailjet is still valid after switching to SES.
 Sincerely.authenticate_with = -> {
-  unless user_signed_in?
+  if !user_signed_in?
     redirect_to main_app.new_user_session_path, alert: "Please login to access the dashboard"
+  elsif current_user.verification_required?
+    redirect_to main_app.pending_verification_path(email: current_user.email),
+                alert: "Please verify your email to access the dashboard"
   end
 }
 
