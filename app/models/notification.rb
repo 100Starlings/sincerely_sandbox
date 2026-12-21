@@ -34,7 +34,7 @@ class Notification < ApplicationRecord
     # User-specific checks
     return unless user
 
-    unless user.verified?
+    if user.verification_required?
       errors.add(:base, "Your email is not verified. Please verify it before sending.")
       return
     end

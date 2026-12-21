@@ -5,6 +5,7 @@
       <p>Register to test notification delivery</p>
     </div>
 
+    <% if AppConfig.ses? %>
     <div class="aws-warning">
       <div class="aws-warning-icon">
         <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -17,6 +18,7 @@
         <p>Click the link in the email to authorize receiving test emails in this sandbox.</p>
       </div>
     </div>
+    <% end %>
 
     <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "auth-form" }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>

@@ -7,6 +7,11 @@ class User < ApplicationRecord
 
   validates :email, presence: true, uniqueness: { case_sensitive: false }
 
+  # Only SES verifies addresses. With Mailjet, a pending account can sign in and send.
+  def verification_required?
+    pending? && AppConfig.ses?
+  end
+
   # Returns :verified, :pending or :requested. Raises SesIdentity::Error when AWS can't answer.
   def check_verification
     return :verified if verified?

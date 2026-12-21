@@ -12,7 +12,7 @@ The Sincerely Sandbox is a companion application that helps you:
 
 - **Learn** how to integrate Sincerely into your Rails app
 - **Explore** the engine's dashboard and features
-- **Test** Amazon SES, with Terraform infrastructure, or Mailjet
+- **Test** Amazon SES, with Terraform infrastructure, or Mailjet, without an AWS account
 
 > This is NOT a production application. It's a development tool for understanding and testing Sincerely.
 
@@ -46,8 +46,12 @@ Visit `http://localhost:3000` to access the sandbox.
 | | `ses` (default) | `mailjet` |
 |---|---|---|
 | Modes | Local and public | Local only: requires `SANDBOX_MODE=local` |
+| AWS account | Required | Not needed |
+| New accounts | Verified by email through AWS | Can sign in right away |
 
 The app does not start with an unknown provider, or with Mailjet outside local mode.
+
+Accounts created with Mailjet stay unverified. After switching back to SES, sign in and click **Check Status** to have AWS verify the address.
 
 ## AWS Configuration
 
@@ -88,13 +92,13 @@ To send real emails via Amazon SES:
 
 ### Authentication
 
-The sandbox uses Devise with AWS SES email verification:
+The sandbox uses Devise. With Amazon SES, new accounts are verified by email through AWS:
 
 1. **Register** - Create an account with your email
 2. **Verify** - AWS sends a verification email to your address
 3. **Login** - Access the dashboard after verification
 
-This flow is required in both local and public modes.
+With Mailjet, there is no verification: register and log in. Authentication is required in both local and public modes.
 
 ### Developer Hub
 
@@ -131,7 +135,7 @@ AWS_REGION=us-east-1
 ```
 
 - See **all** notifications and events (no filtering)
-- Verify additional emails for testing (without creating accounts)
+- Verify additional emails for testing, without creating accounts (Amazon SES)
 - Can use Mailjet
 - Best for: Local development and testing
 

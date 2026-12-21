@@ -8,7 +8,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
     yield resource if block_given?
 
     if resource.persisted?
-      request_verification
+      resource.verification_required? ? request_verification : redirect_to_sign_in
     else
       clean_up_passwords resource
       set_minimum_password_length
@@ -28,5 +28,10 @@ class Users::RegistrationsController < Devise::RegistrationsController
     # User created but verification failed - delete and show error
     resource.destroy
     redirect_to new_user_registration_path, alert: "Error sending verification email: #{e.message}"
+  end
+
+  # The account stays pending: nothing verified the address.
+  def redirect_to_sign_in
+    redirect_to new_user_session_path, notice: "Account created. You can now sign in."
   end
 end

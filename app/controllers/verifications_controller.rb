@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class VerificationsController < ApplicationController
+  before_action :require_ses
   before_action :authenticate_user!, only: [ :verify_additional_email ]
   before_action :require_local_mode, only: [ :verify_additional_email ]
 
@@ -46,6 +47,10 @@ class VerificationsController < ApplicationController
 
   def redirect_to_pending(user, **flash)
     redirect_to pending_verification_path(email: user.email), **flash
+  end
+
+  def require_ses
+    redirect_to root_path, alert: "Email verification is only used with Amazon SES." unless AppConfig.ses?
   end
 
   def require_local_mode

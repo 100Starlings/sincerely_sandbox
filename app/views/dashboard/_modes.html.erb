@@ -1,6 +1,6 @@
 <div class="card">
   <h2>Sandbox Modes</h2>
-  <p class="section-description">Choose the mode that fits your use case. Both modes require authentication and AWS SES verification.</p>
+  <p class="section-description">Choose the mode that fits your use case. Both modes require authentication.</p>
 
   <div class="modes-grid">
     <div class="mode-box mode-local">
@@ -17,8 +17,8 @@
       <ul class="mode-features">
         <% [
           "See all notifications and events",
-          "Verify additional emails for testing",
-          "Switch to Mailjet with EMAIL_PROVIDER=mailjet",
+          "Verify additional emails for testing (Amazon SES)",
+          "Switch to Mailjet with EMAIL_PROVIDER=mailjet, without an AWS account",
           "No data filtering applied",
           "Best for: solo development"
         ].each do |feature| %>
@@ -54,6 +54,6 @@
 
   <div class="modes-note">
     <%= icon :info %>
-    <span>Both modes require Devise authentication and AWS SES email verification. The difference is data visibility and extra features. See the <%= snippet_link :aws %> section below.</span>
+    <span>Both modes require Devise authentication. With Amazon SES, accounts are also verified by AWS. The difference is data visibility and extra features. See the <%= snippet_link :aws %> section below.</span>
   </div>
 </div>
