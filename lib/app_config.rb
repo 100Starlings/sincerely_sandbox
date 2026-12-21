@@ -10,7 +10,6 @@ module AppConfig
   # External links
   LINKS = {
     github: "https://github.com/100starlings/sincerely",
-    github_sandbox: "https://github.com/100starlings/sincerely_sandbox",
     landing_page: "https://100starlings.github.io/sincerely/",
     rubygems: "https://rubygems.org/gems/sincerely",
     terraform: "https://github.com/100starlings/sincerely_sandbox/tree/main/terraform",
