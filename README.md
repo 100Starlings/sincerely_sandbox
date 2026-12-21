@@ -42,6 +42,13 @@ Visit `http://localhost:3000` to access the sandbox.
 
 ## Sincerely Version
 
+| Sandbox | Works with Sincerely |
+|---|---|
+| `main` | 2.1.0, from the gem's `mailjet-release` branch until it is released |
+| Up to commit `5bde485` | 1.0.0 |
+
+Update this table when the gem version changes in the `Gemfile`. The developer hub footer shows the version in use.
+
 To run the sandbox with your own checkout of the gem, on the same branch as in the `Gemfile`:
 
 ```bash
