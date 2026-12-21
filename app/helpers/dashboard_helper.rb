@@ -4,6 +4,7 @@ module DashboardHelper
     send: "Send Email",
     aws: "AWS Setup",
     webhook: "Webhooks",
+    events: "Failure Events",
     status: "Check Status",
     auth: "Authentication"
   }.freeze

@@ -133,7 +133,8 @@ sincerely_sandbox/
 │           └── index.html.erb         # Developer Hub UI
 ├── config/
 │   ├── initializers/
-│   │   └── sincerely.rb               # Engine configuration
+│   │   ├── sincerely.rb               # Engine configuration
+│   │   └── sincerely_events.rb        # Logs failed notifications
 │   └── routes.rb                      # Mounts engine at /sincerely
 ├── lib/
 │   └── app_config.rb                  # Centralized app configuration
