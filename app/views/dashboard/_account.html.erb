@@ -41,7 +41,7 @@
         <h3>Verify Additional Email</h3>
       </div>
       <p class="account-description">In SES sandbox mode, you can only send to verified emails. Add more recipients here.</p>
-      <%= form_tag verify_additional_email_path, method: :post, class: "verify-form" do %>
+      <%= form_with url: verify_additional_email_path, class: "verify-form" do %>
         <div class="verify-input-group">
           <%= email_field_tag :email, nil, placeholder: "recipient@example.com", class: "verify-input", required: true %>
           <%= submit_tag "Send Verification", class: "btn btn-primary btn-small" %>
