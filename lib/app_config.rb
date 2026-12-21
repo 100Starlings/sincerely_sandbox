@@ -43,6 +43,15 @@ module AppConfig
       email_provider == "mailjet"
     end
 
+    # An empty variable, as in "USER_DAILY_EMAIL_LIMIT=", means the default.
+    def user_daily_limit
+      (ENV["USER_DAILY_EMAIL_LIMIT"].presence || 10).to_i
+    end
+
+    def app_daily_limit
+      (ENV["APP_DAILY_EMAIL_LIMIT"].presence || 200).to_i
+    end
+
     # config/sincerely.yml has the same default.
     def aws_region
       ENV["AWS_REGION"].presence || "us-east-1"

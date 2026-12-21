@@ -25,7 +25,7 @@ class User < ApplicationRecord
   end
 
   def daily_limit
-    ENV.fetch("USER_DAILY_EMAIL_LIMIT", 10).to_i
+    AppConfig.user_daily_limit
   end
 
   def daily_limit_exceeded?

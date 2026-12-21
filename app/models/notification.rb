@@ -11,7 +11,7 @@ class Notification < ApplicationRecord
 
   # App-wide rate limiting
   def self.app_daily_limit
-    ENV.fetch("APP_DAILY_EMAIL_LIMIT", 200).to_i
+    AppConfig.app_daily_limit
   end
 
   def self.app_daily_limit_exceeded?
