@@ -156,12 +156,17 @@ Resource = "arn:aws:ses:${var.aws_region}:${data.aws_caller_identity.current.acc
 
 ### Multiple Environments
 
-Create separate `.tfvars` files:
+Create a `.tfvars` file and a workspace per environment, so each one has its own state. With a shared state, applying staging replaces the production resources.
 
 ```bash
+terraform workspace new production   # later: terraform workspace select production
 terraform apply -var-file=production.tfvars
+
+terraform workspace new staging      # later: terraform workspace select staging
 terraform apply -var-file=staging.tfvars
 ```
+
+Resources you already created stay in the `default` workspace. In the same AWS account and region, set each `sender_email` or `sender_domain` in only one environment.
 
 ### Remote State
 
