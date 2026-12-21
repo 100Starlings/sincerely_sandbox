@@ -42,7 +42,10 @@ class VerificationsController < ApplicationController
 
   private
 
+  # The user may already be signed in, with an account created with Mailjet.
   def redirect_to_verified
+    return redirect_to root_path, notice: "Email verified!" if user_signed_in?
+
     redirect_to new_user_session_path, notice: "Email verified! You can now login."
   end
 
