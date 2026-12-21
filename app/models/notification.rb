@@ -27,7 +27,7 @@ class Notification < ApplicationRecord
   def check_send_limits
     # Check app-wide limit first
     if self.class.app_daily_limit_exceeded?
-      errors.add(:base, "Sandbox daily limit reached (#{self.class.app_daily_limit} emails/day). Try again tomorrow.")
+      errors.add(:base, "Sandbox daily limit reached (#{self.class.app_daily_limit} messages/day). Try again tomorrow.")
       return
     end
 
@@ -40,7 +40,7 @@ class Notification < ApplicationRecord
     end
 
     if user.daily_limit_exceeded?
-      errors.add(:base, "Your daily limit reached (#{user.daily_limit} emails/day). Try again later.")
+      errors.add(:base, "Your daily limit reached (#{user.daily_limit} messages/day). Try again later.")
     end
   end
 end

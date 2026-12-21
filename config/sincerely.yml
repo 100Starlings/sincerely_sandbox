@@ -1,6 +1,6 @@
 defaults: &defaults
   notification_model_name: Notification
-  delivery_methods:
+  delivery_methods: &delivery_methods
     email:
 <% if ENV['EMAIL_PROVIDER'] == 'mailjet' %>
       delivery_system: Sincerely::DeliverySystems::EmailMailjet
@@ -25,6 +25,17 @@ test:
 
 development:
   <<: *defaults
+<% if ENV['SANDBOX_MODE'] == 'local' %>
+  # Optional: SMS stays hidden until both variables are set.
+  delivery_methods:
+    <<: *delivery_methods
+    sms:
+      delivery_system: Sincerely::DeliverySystems::SmsImiConnect
+      options:
+        sandbox: true
+        api_key: <%= ENV['SMS_SANDBOX_API_KEY'].to_json %>
+        sender: <%= ENV['SMS_SANDBOX_SENDER'].to_json %>
+<% end %>
 
 staging:
   <<: *defaults

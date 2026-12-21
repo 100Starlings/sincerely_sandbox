@@ -13,6 +13,7 @@ The Sincerely Sandbox is a companion application that helps you:
 - **Learn** how to integrate Sincerely into your Rails app
 - **Explore** the engine's dashboard and features
 - **Test** Amazon SES, with Terraform infrastructure, or Mailjet, without an AWS account
+- **Try** SMS through the Webex Connect sandbox (optional)
 
 > This is NOT a production application. It's a development tool for understanding and testing Sincerely.
 
@@ -99,6 +100,18 @@ To send real emails via Amazon SES:
    ```
    URL-encode the password if it has special characters. Open and click events also need tracking turned on in Mailjet.
 
+## SMS (optional)
+
+SMS goes through the Webex Connect sandbox, which **sends real messages**, only to numbers verified in Webex. Set in `.env` or `.env.local`:
+
+```bash
+SANDBOX_MODE=local
+SMS_SANDBOX_API_KEY=your_service_key
+SMS_SANDBOX_SENDER=your_from_number
+```
+
+Restart the server. **Send** then shows the **SMS sandbox** notice, and **Templates** has a **New SMS Template** button. Without both variables, or outside local mode, SMS stays hidden. See the [SMS guide](https://github.com/100starlings/sincerely/blob/main/docs/sms.md) for details.
+
 ## Features
 
 ### Authentication
@@ -127,7 +140,7 @@ Access the full Sincerely engine at `/sincerely`:
 - **Delivery Events** - Bounces, deliveries, delays
 - **Engagement Events** - Opens, clicks, complaints
 - **Templates** - Create and manage email templates
-- **Send** - Send emails directly from the UI
+- **Send** - Send emails, and SMS when configured, directly from the UI
 
 ## Sandbox Modes
 
@@ -147,7 +160,7 @@ AWS_REGION=us-east-1
 
 - See **all** notifications and events (no filtering)
 - Verify additional emails for testing, without creating accounts (Amazon SES)
-- Can use Mailjet
+- Can use Mailjet and SMS
 - Best for: Local development and testing
 
 ### Public Mode (default)
@@ -191,7 +204,7 @@ sincerely_sandbox/
 
 1. Run `bin/rails db:migrate`, which adds the index on `message_id`.
 2. Using SES, add `AWS_SES_CONFIGURATION_SET` and `AWS_SNS_TOPIC_ARN` to `.env`. The configuration set used to be fixed as `sincerely-config`.
-3. The daily limit per user is now enforced, also in local mode. Raise it with `USER_DAILY_EMAIL_LIMIT`.
+3. The daily limit per user is now enforced, also in local mode. It counts the messages the provider took, emails and SMS. Raise it with `USER_DAILY_EMAIL_LIMIT`.
 
 ## Troubleshooting
 
@@ -201,6 +214,7 @@ sincerely_sandbox/
 | The Mailjet webhook answers 401 | The URL has no credentials, they don't match `MAILJET_WEBHOOK_USERNAME` and `MAILJET_WEBHOOK_PASSWORD`, or these are not set |
 | A send fails with "daily limit reached" | `USER_DAILY_EMAIL_LIMIT` (10 by default) or `APP_DAILY_EMAIL_LIMIT` (200) |
 | "Error sending verification email" when registering | The AWS credentials or region are missing or wrong. The account is not created; fix `.env` and register again |
+| SMS does not show | Set both SMS variables and `SANDBOX_MODE=local`, then restart |
 
 ## Links
 

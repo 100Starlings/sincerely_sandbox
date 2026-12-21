@@ -5,6 +5,7 @@ module DashboardHelper
     ses: "SES Config",
     aws: "AWS Setup",
     mailjet: "Mailjet",
+    sms: "SMS",
     webhook: "Webhooks",
     events: "Failure Events",
     status: "Check Status",
