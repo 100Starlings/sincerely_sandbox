@@ -2,6 +2,7 @@ module DashboardHelper
   # Tabs of the Code Snippets card, in order. Each one renders dashboard/snippets/_<name>.
   SNIPPETS = {
     send: "Send Email",
+    ses: "SES Config",
     aws: "AWS Setup",
     webhook: "Webhooks",
     events: "Failure Events",

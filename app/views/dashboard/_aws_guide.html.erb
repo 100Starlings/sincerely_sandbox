@@ -100,7 +100,9 @@ terraform output -raw aws_secret_access_key
 AWS_ACCESS_KEY_ID=AKIA...         # From terraform output
 AWS_SECRET_ACCESS_KEY=xxx...       # From terraform output
 AWS_REGION=us-east-1
-AWS_SES_CONFIGURATION_SET=sincerely-events
+# From: terraform output sincerely_config
+AWS_SES_CONFIGURATION_SET=sincerely-dev-config
+AWS_SNS_TOPIC_ARN=arn:aws:sns:...
     <% end %>
   <% end %>
 

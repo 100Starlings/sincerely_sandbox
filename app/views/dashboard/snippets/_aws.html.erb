@@ -14,6 +14,9 @@ terraform apply
 terraform output aws_access_key_id
 terraform output -raw aws_secret_access_key
 
+# Get the configuration set and topic_arn
+terraform output sincerely_config
+
 # Resources created:
 # - SES Configuration Set (event tracking)
 # - SNS Topic (receives delivery events)

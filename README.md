@@ -57,6 +57,8 @@ To send real emails via Amazon SES:
    terraform init && terraform apply
    ```
 
+4. Set `AWS_SES_CONFIGURATION_SET` and `AWS_SNS_TOPIC_ARN` in `.env`. With Terraform, get both from `terraform output sincerely_config`. Without the topic ARN, the webhook rejects every event and notifications stay in `draft`.
+
 ## Features
 
 ### Authentication
@@ -146,6 +148,13 @@ sincerely_sandbox/
 ## Upgrading an Existing Checkout
 
 1. Run `bin/rails db:migrate`, which adds the index on `message_id`.
+2. Using SES, add `AWS_SES_CONFIGURATION_SET` and `AWS_SNS_TOPIC_ARN` to `.env`. The configuration set used to be fixed as `sincerely-config`.
+
+## Troubleshooting
+
+| Problem | Cause |
+|---|---|
+| The SES webhook answers 403 | `AWS_SNS_TOPIC_ARN` is missing or is not the topic that sent the event |
 
 ## Links
 
