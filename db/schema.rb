@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_19_100003) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
   create_table "notification_templates", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "html_content"
@@ -38,6 +38,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_19_100003) do
     t.string "template_id"
     t.datetime "updated_at", null: false
     t.integer "user_id"
+    t.index ["message_id"], name: "index_notifications_on_message_id"
     t.index ["recipient"], name: "index_notifications_on_recipient"
     t.index ["user_id"], name: "index_notifications_on_user_id"
   end

@@ -142,6 +142,10 @@ sincerely_sandbox/
     └── README.md
 ```
 
+## Upgrading an Existing Checkout
+
+1. Run `bin/rails db:migrate`, which adds the index on `message_id`.
+
 ## Links
 
 | Resource | URL |
