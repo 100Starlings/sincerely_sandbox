@@ -27,7 +27,14 @@ class Users::RegistrationsController < Devise::RegistrationsController
   rescue SesIdentity::Error => e
     # User created but verification failed - delete and show error
     resource.destroy
-    redirect_to new_user_registration_path, alert: "Error sending verification email: #{e.message}"
+    redirect_to new_user_registration_path, alert: verification_error_message(e)
+  end
+
+  # The message of an AWS error can hold the account id and the IAM user, so only local mode shows it.
+  def verification_error_message(error)
+    return "Error sending verification email: #{error.message}" if AppConfig.local_mode?
+
+    "Could not send the verification email. Please try again later."
   end
 
   # The account stays pending: nothing verified the address.
