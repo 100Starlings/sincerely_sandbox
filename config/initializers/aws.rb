@@ -1,8 +1,8 @@
 # Workaround for SSL certificate verification issues on macOS / Ruby 3.4
 # Only use this in development!
 if Rails.env.development?
-  require 'aws-sdk-sesv2'
-  require 'aws-sdk-sns'
+  require "aws-sdk-sesv2"
+  require "aws-sdk-sns"
 
   Aws.config.update(
     http_wire_trace: false,
@@ -22,7 +22,7 @@ if Rails.env.development?
           http.open_timeout = 5
           http.read_timeout = 5
           response = http.request(Net::HTTP::Get.new(uri))
-          if response.code == '200'
+          if response.code == "200"
             response.body
           else
             raise VerificationError, "Failed to download certificate: #{response.code}"

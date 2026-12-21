@@ -57,7 +57,7 @@ gem "sincerely", path: "../sincerely"
 gem "aws-sdk-ses"
 
 # Load environment variables from .env
-gem "dotenv-rails", groups: [:development, :test]
+gem "dotenv-rails", groups: [ :development, :test ]
 
 # Authentication
 gem "devise"

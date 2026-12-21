@@ -1,8 +1,8 @@
 Rails.application.routes.draw do
   # Devise authentication
   devise_for :users, controllers: {
-    registrations: 'users/registrations',
-    sessions: 'users/sessions'
+    registrations: "users/registrations",
+    sessions: "users/sessions"
   }
 
   # AWS SES email verification
@@ -11,7 +11,7 @@ Rails.application.routes.draw do
   post "verification/additional", to: "verifications#verify_additional_email", as: :verify_additional_email
 
   # Sincerely dashboard
-  mount Sincerely::Engine, at: '/sincerely'
+  mount Sincerely::Engine, at: "/sincerely"
 
   # Webhook endpoints for delivery events
   resources :ses_webhooks, only: :create
