@@ -1,4 +1,4 @@
-<%= stylesheet_link_tag "dashboard" %>
+<% content_for :head, stylesheet_link_tag("dashboard") %>
 
 <%= render "dashboard/hero" %>
 <%= render "dashboard/account" if user_signed_in? %>
