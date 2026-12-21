@@ -13,9 +13,9 @@ module DashboardHelper
     auth: "Authentication"
   }.freeze
 
-  # Opens a tab of the Code Snippets card.
+  # Goes to the Code Snippets card and opens one of its tabs.
   def snippet_link(name)
-    link_to SNIPPETS.fetch(name), "#", onclick: "document.querySelector('[data-tab=#{name}]').click(); return false;"
+    link_to SNIPPETS.fetch(name), "#code-snippets", data: { open_tab: name }
   end
 
   # How much of the daily limit was used, from 0 to 100. A limit of 0 is always full.
