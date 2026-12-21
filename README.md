@@ -40,6 +40,23 @@ rails server
 
 Visit `http://localhost:3000` to access the sandbox.
 
+## Sincerely Version
+
+| Sandbox | Works with Sincerely |
+|---|---|
+| `main` | 2.1.0, from the gem's `mailjet-release` branch until it is released |
+| Up to commit `5bde485` | 1.0.0 |
+
+Update this table when the gem version changes in the `Gemfile`. The developer hub footer shows the version in use.
+
+To run the sandbox with your own checkout of the gem, on the same branch as in the `Gemfile`:
+
+```bash
+bundle config set --local local.sincerely ../sincerely
+```
+
+Undo it with `bundle config unset --local local.sincerely`.
+
 ## Email Provider
 
 `EMAIL_PROVIDER` chooses the provider when the app boots. Restart the server after changing it.
@@ -202,9 +219,10 @@ sincerely_sandbox/
 
 ## Upgrading an Existing Checkout
 
-1. Run `bin/rails db:migrate`, which adds the index on `message_id`.
-2. Using SES, add `AWS_SES_CONFIGURATION_SET` and `AWS_SNS_TOPIC_ARN` to `.env`. The configuration set used to be fixed as `sincerely-config`.
-3. The daily limit per user is now enforced, also in local mode. It counts the messages the provider took, emails and SMS. Raise it with `USER_DAILY_EMAIL_LIMIT`.
+1. Install the Ruby version in `.ruby-version` and run `bundle install`. The gem now comes from GitHub, not from `../sincerely`.
+2. Run `bin/rails db:migrate`, which adds the index on `message_id`.
+3. Using SES, add `AWS_SES_CONFIGURATION_SET` and `AWS_SNS_TOPIC_ARN` to `.env`. The configuration set used to be fixed as `sincerely-config`.
+4. The daily limit per user is now enforced, also in local mode. It counts the messages the provider took, emails and SMS. Raise it with `USER_DAILY_EMAIL_LIMIT`.
 
 ## Troubleshooting
 

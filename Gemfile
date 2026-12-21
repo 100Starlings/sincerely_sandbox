@@ -51,7 +51,7 @@ group :development do
 end
 
 # Notification system with delivery tracking
-gem "sincerely", path: "../sincerely"
+gem "sincerely", github: "100starlings/sincerely", branch: "mailjet-release"
 
 # AWS SES for email verification
 gem "aws-sdk-ses"
