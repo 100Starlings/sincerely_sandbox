@@ -3,6 +3,8 @@
 class User < ApplicationRecord
   devise :database_authenticatable, :registerable
 
+  has_many :notifications, dependent: :nullify
+
   enum :ses_verification_status, { pending: 0, verified: 1 }
 
   validates :email, presence: true, uniqueness: { case_sensitive: false }
@@ -21,7 +23,7 @@ class User < ApplicationRecord
 
   # Query-based rate limiting (uses actual notification data)
   def sent_today_count
-    Notification.sent_today.where(user: self).count
+    notifications.sent_today.count
   end
 
   def daily_limit
