@@ -28,7 +28,7 @@
         <div class="usage-bar">
           <div class="usage-progress" style="width: <%= usage_percentage(@sent_today_count, @daily_limit) %>%"></div>
         </div>
-        <div class="usage-reset">Resets in <%= @resets_in %></div>
+        <div class="usage-reset">Resets in <%= time_until_reset %></div>
       </div>
     </div>
 
