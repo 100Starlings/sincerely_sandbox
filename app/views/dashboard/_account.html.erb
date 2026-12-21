@@ -17,10 +17,10 @@
       <div class="account-usage">
         <div class="usage-label">
           <span>Emails sent today</span>
-          <span class="usage-count"><%= @emails_sent_today %> / <%= @daily_limit %></span>
+          <span class="usage-count"><%= @sent_today_count %> / <%= @daily_limit %></span>
         </div>
         <div class="usage-bar">
-          <div class="usage-progress" style="width: <%= (@emails_sent_today.to_f / @daily_limit * 100).clamp(0, 100) %>%"></div>
+          <div class="usage-progress" style="width: <%= (@sent_today_count.to_f / @daily_limit * 100).clamp(0, 100) %>%"></div>
         </div>
         <div class="usage-reset">Resets in <%= @resets_in %></div>
       </div>

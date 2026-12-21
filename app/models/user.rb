@@ -15,11 +15,8 @@ class User < ApplicationRecord
   end
 
   # Query-based rate limiting (uses actual notification data)
-  def emails_sent_today
-    Notification.where(user: self)
-                .where("created_at >= ?", Time.current.beginning_of_day)
-                .where.not(delivery_state: "draft")
-                .count
+  def sent_today_count
+    Notification.sent_today.where(user: self).count
   end
 
   def daily_limit
@@ -27,6 +24,6 @@ class User < ApplicationRecord
   end
 
   def daily_limit_exceeded?
-    emails_sent_today >= daily_limit
+    sent_today_count >= daily_limit
   end
 end

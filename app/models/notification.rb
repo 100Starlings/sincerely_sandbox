@@ -7,19 +7,15 @@ class Notification < ApplicationRecord
   before_validation :assign_current_user, on: :create
   validate :check_send_limits, on: :create
 
-  # App-wide rate limiting
-  def self.app_emails_sent_today
-    where("created_at >= ?", Time.current.beginning_of_day)
-      .where.not(delivery_state: "draft")
-      .count
-  end
+  scope :sent_today, -> { where(sent_at: Time.current.beginning_of_day..) }
 
+  # App-wide rate limiting
   def self.app_daily_limit
     ENV.fetch("APP_DAILY_EMAIL_LIMIT", 200).to_i
   end
 
   def self.app_daily_limit_exceeded?
-    app_emails_sent_today >= app_daily_limit
+    sent_today.count >= app_daily_limit
   end
 
   private

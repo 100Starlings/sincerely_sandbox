@@ -1,7 +1,7 @@
 class DashboardController < ApplicationController
   def index
     if user_signed_in?
-      @emails_sent_today = current_user.emails_sent_today
+      @sent_today_count = current_user.sent_today_count
       @daily_limit = current_user.daily_limit
       @resets_in = time_until_reset
     end
