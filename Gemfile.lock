@@ -1,5 +1,7 @@
-PATH
-  remote: ../sincerely
+GIT
+  remote: https://github.com/100starlings/sincerely.git
+  revision: e05bc042c87644e65aecabf43aea94982fa261e1
+  branch: mailjet-release
   specs:
     sincerely (2.1.0)
       aasm (~> 5.3)
