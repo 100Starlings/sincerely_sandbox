@@ -183,6 +183,7 @@ resource "aws_sesv2_configuration_set_event_destination" "delivery_events" {
     enabled = true
 
     matching_event_types = [
+      "SEND",
       "DELIVERY",
       "BOUNCE",
       "COMPLAINT",
