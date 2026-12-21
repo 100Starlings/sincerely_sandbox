@@ -6,10 +6,11 @@ class VerificationsController < ApplicationController
   before_action :require_local_mode, only: [ :verify_additional_email ]
 
   def pending
-    @email = params[:email]
-    @user = User.find_by(email: @email) if @email.present?
+    user = User.find_by(email: params[:email])
+    return redirect_to new_user_session_path, alert: "Email not found." unless user
+    return redirect_to_verified if user.verified?
 
-    redirect_to new_user_session_path, alert: "Email not found." unless @user
+    @email = user.email
   end
 
   def check_status
@@ -18,7 +19,7 @@ class VerificationsController < ApplicationController
 
     case user.check_verification
     when :verified
-      redirect_to new_user_session_path, notice: "Email verified! You can now login."
+      redirect_to_verified
     when :requested
       redirect_to_pending user, notice: "AWS is sending a verification email. Please check your inbox."
     when :pending
@@ -40,6 +41,10 @@ class VerificationsController < ApplicationController
   end
 
   private
+
+  def redirect_to_verified
+    redirect_to new_user_session_path, notice: "Email verified! You can now login."
+  end
 
   def redirect_to_pending(user, **flash)
     redirect_to pending_verification_path(email: user.email), **flash
