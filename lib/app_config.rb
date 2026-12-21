@@ -43,6 +43,11 @@ module AppConfig
       email_provider == "mailjet"
     end
 
+    # config/sincerely.yml has the same default.
+    def aws_region
+      ENV["AWS_REGION"].presence || "us-east-1"
+    end
+
     # Stops the boot when the environment asks for something the sandbox does not support.
     def validate!
       unless EMAIL_PROVIDERS.key?(email_provider)

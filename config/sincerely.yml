@@ -13,7 +13,7 @@ defaults: &defaults
 <% else %>
       delivery_system: Sincerely::DeliverySystems::EmailAwsSes
       options:
-        region: <%= ENV['AWS_REGION'] %>
+        region: <%= ENV['AWS_REGION'].presence || 'us-east-1' %>
         access_key_id: <%= ENV['AWS_ACCESS_KEY_ID'] %>
         secret_access_key: <%= ENV['AWS_SECRET_ACCESS_KEY'] %>
         configuration_set_name: <%= ENV['AWS_SES_CONFIGURATION_SET'] %>
