@@ -1,0 +1,25 @@
+<%= render layout: "dashboard/code_block", locals: { copy: "cd terraform && terraform init && terraform plan" } do %>
+# Set up AWS infrastructure with Terraform
+# See terraform/ folder in this sandbox for complete config
+
+cd terraform
+cp terraform.tfvars.example terraform.tfvars
+# Edit terraform.tfvars with your values
+
+terraform init
+terraform plan
+terraform apply
+
+# Get your credentials
+terraform output aws_access_key_id
+terraform output -raw aws_secret_access_key
+
+# Get the configuration set and topic_arn
+terraform output sincerely_config
+
+# Resources created:
+# - SES Configuration Set (event tracking)
+# - SNS Topic (receives delivery events)
+# - IAM User (send email permissions)
+# - Webhook subscription (to your app)
+<% end %>

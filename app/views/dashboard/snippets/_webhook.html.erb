@@ -1,0 +1,12 @@
+<%= render layout: "dashboard/code_block", locals: { copy: "rails g sincerely:aws_ses_webhook_controller SesWebhooks" } do %>
+# Generate webhook controller for AWS SES events
+rails g sincerely:aws_ses_webhook_controller SesWebhooks
+
+# The generated controller includes:
+# - SNS signature verification
+# - Subscription confirmation handling
+# - Event processing (bounce, delivery, open, click, complaint)
+
+# Configure AWS SES to send events to:
+# POST /ses_webhooks
+<% end %>

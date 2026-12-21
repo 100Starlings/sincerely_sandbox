@@ -1,0 +1,41 @@
+<div class="card">
+  <h2>Quick Start</h2>
+  <p class="section-description">Set up Sincerely in your Rails app in 4 steps.</p>
+
+  <%= render layout: "dashboard/step", locals: { number: 1, title: "Add to Gemfile" } do %>
+    <%= render layout: "dashboard/code_block" do %>
+gem "sincerely"
+    <% end %>
+  <% end %>
+
+  <%= render layout: "dashboard/step", locals: { number: 2, title: "Run the generators" } do %>
+    <%= render layout: "dashboard/code_block", locals: { copy: "rails g sincerely:install && rails g sincerely:migration Notification && rails g sincerely:events && rails db:migrate" } do %>
+rails g sincerely:install
+rails g sincerely:migration Notification
+rails g sincerely:events
+rails db:migrate
+    <% end %>
+  <% end %>
+
+  <%= render layout: "dashboard/step", locals: { number: 3, title: "Mount the engine in routes.rb" } do %>
+    <%= render layout: "dashboard/code_block", locals: { copy: 'mount Sincerely::Engine => "/sincerely"' } do %>
+# config/routes.rb
+mount Sincerely::Engine => "/sincerely"
+    <% end %>
+  <% end %>
+
+  <%= render layout: "dashboard/step", locals: { number: 4, title: "Open the dashboard" } do %>
+    <%= render layout: "dashboard/code_block", locals: { copy: "rails server" } do %>
+# Start your Rails server
+rails server
+
+# Visit http://localhost:3000/sincerely
+# Create templates and manage notifications
+    <% end %>
+  <% end %>
+
+  <div class="step-note">
+    <%= icon :info %>
+    <span>To send emails, configure Amazon SES or <%= snippet_link :mailjet %>. For SES, see the <%= snippet_link :aws %> tab below or use our <a href="<%= AppConfig::LINKS[:terraform] %>" target="_blank">Terraform module</a>.</span>
+  </div>
+</div>

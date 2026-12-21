@@ -183,6 +183,7 @@ resource "aws_sesv2_configuration_set_event_destination" "delivery_events" {
     enabled = true
 
     matching_event_types = [
+      "SEND",
       "DELIVERY",
       "BOUNCE",
       "COMPLAINT",
@@ -341,6 +342,7 @@ output "sincerely_config" {
   value = {
     region                 = var.aws_region
     configuration_set_name = aws_sesv2_configuration_set.sincerely.configuration_set_name
+    topic_arn              = aws_sns_topic.ses_events.arn
     note                   = "Add AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY to your environment"
   }
 }
@@ -367,6 +369,8 @@ output "next_steps" {
        export AWS_REGION="${var.aws_region}"
        export AWS_ACCESS_KEY_ID="<from output above>"
        export AWS_SECRET_ACCESS_KEY="<run: terraform output -raw aws_secret_access_key>"
+       export AWS_SES_CONFIGURATION_SET="${aws_sesv2_configuration_set.sincerely.configuration_set_name}"
+       export AWS_SNS_TOPIC_ARN="${aws_sns_topic.ses_events.arn}"
 
     2. Verify your sender identity:
        - Email: Check inbox for verification email from AWS

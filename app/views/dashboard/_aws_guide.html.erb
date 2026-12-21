@@ -1,0 +1,130 @@
+<div class="card">
+  <h2>AWS Setup Guide</h2>
+  <p class="section-description">Complete step-by-step guide to configure AWS SES for sending emails.</p>
+
+  <%= render layout: "dashboard/guide_section", locals: { number: 1, title: "Prerequisites" } do %>
+    <p>Before you begin, make sure you have:</p>
+    <ul class="guide-list">
+      <li><strong>AWS Account</strong> - <a href="https://aws.amazon.com/free" target="_blank">Create one here</a> (free tier available)</li>
+      <li><strong>Terraform</strong> - <a href="https://developer.hashicorp.com/terraform/install" target="_blank">Install Terraform</a> (v1.0+)</li>
+      <li><strong>AWS CLI</strong> - <a href="https://aws.amazon.com/cli/" target="_blank">Install AWS CLI</a> (optional, for testing)</li>
+    </ul>
+  <% end %>
+
+  <%= render layout: "dashboard/guide_section", locals: { number: 2, title: "Create IAM User for Terraform" } do %>
+    <p>Create an IAM user that Terraform will use to create resources:</p>
+    <ol class="guide-steps">
+      <li>Go to <a href="https://console.aws.amazon.com/iam" target="_blank">IAM Console</a></li>
+      <li>Click <strong>Users</strong> → <strong>Create user</strong></li>
+      <li>Name: <code>terraform-admin</code></li>
+      <li>Click <strong>Attach policies directly</strong></li>
+      <li>Select the following policies:
+        <div class="code-block code-block-inline">
+          <pre>AmazonSESFullAccess
+AmazonSNSFullAccess
+IAMFullAccess</pre>
+        </div>
+      </li>
+      <li>Click <strong>Create user</strong></li>
+      <li>Go to the user → <strong>Security credentials</strong> → <strong>Create access key</strong></li>
+      <li>Choose <strong>Command Line Interface (CLI)</strong></li>
+      <li>Save the <code>Access Key ID</code> and <code>Secret Access Key</code></li>
+    </ol>
+    <div class="guide-warning">
+      <%= icon :warning %>
+      <span>Never commit these credentials to git. Use environment variables or terraform.tfvars (gitignored).</span>
+    </div>
+  <% end %>
+
+  <%= render layout: "dashboard/guide_section", locals: { number: 3, title: "Configure AWS Credentials" } do %>
+    <p>Set up your credentials for Terraform:</p>
+    <%= render layout: "dashboard/code_block" do %>
+# Option A: Environment variables (recommended)
+export AWS_ACCESS_KEY_ID="your-access-key"
+export AWS_SECRET_ACCESS_KEY="your-secret-key"
+export AWS_REGION="us-east-1"
+    <% end %>
+    <%= render layout: "dashboard/code_block" do %>
+# Option B: AWS CLI profile
+aws configure --profile sincerely
+# Enter your Access Key ID, Secret Key, and region
+    <% end %>
+  <% end %>
+
+  <%= render layout: "dashboard/guide_section", locals: { number: 4, title: "Verify SES Domain or Email" } do %>
+    <p>SES requires verification before sending. Choose one:</p>
+    <ul class="guide-list">
+      <li><strong>Verify a domain</strong> (recommended for production) - Add DNS records</li>
+      <li><strong>Verify an email</strong> (quick for testing) - Click confirmation link</li>
+    </ul>
+    <ol class="guide-steps">
+      <li>Go to <a href="https://console.aws.amazon.com/ses" target="_blank">SES Console</a></li>
+      <li>Click <strong>Verified identities</strong> → <strong>Create identity</strong></li>
+      <li>Choose <strong>Email address</strong> or <strong>Domain</strong></li>
+      <li>Follow the verification steps</li>
+    </ol>
+    <div class="guide-info">
+      <%= icon :info %>
+      <span>New SES accounts are in <strong>sandbox mode</strong>. You can only send to verified emails. <a href="https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html" target="_blank">Request production access</a> to send to anyone.</span>
+    </div>
+  <% end %>
+
+  <%= render layout: "dashboard/guide_section", locals: { number: 5, title: "Run Terraform" } do %>
+    <p>Deploy the infrastructure:</p>
+    <%= render layout: "dashboard/code_block", locals: { copy: "cd terraform && cp terraform.tfvars.example terraform.tfvars && terraform init && terraform plan" } do %>
+# Clone and enter terraform directory
+cd terraform
+
+# Copy and edit configuration
+cp terraform.tfvars.example terraform.tfvars
+# Edit terraform.tfvars with your values:
+#   - project_name = "myapp"
+#   - aws_region = "us-east-1"
+#   - webhook_url = "https://myapp.com/ses_webhooks"
+
+# Initialize and deploy
+terraform init
+terraform plan      # Review what will be created
+terraform apply     # Type 'yes' to confirm
+
+# Get credentials for your Rails app
+terraform output aws_access_key_id
+terraform output -raw aws_secret_access_key
+    <% end %>
+  <% end %>
+
+  <%= render layout: "dashboard/guide_section", locals: { number: 6, title: "Configure Rails App" } do %>
+    <p>Add the credentials to your Rails app:</p>
+    <%= render layout: "dashboard/code_block" do %>
+# .env (or Rails credentials)
+AWS_ACCESS_KEY_ID=AKIA...         # From terraform output
+AWS_SECRET_ACCESS_KEY=xxx...       # From terraform output
+AWS_REGION=us-east-1
+# From: terraform output sincerely_config
+AWS_SES_CONFIGURATION_SET=sincerely-dev-config
+AWS_SNS_TOPIC_ARN=arn:aws:sns:...
+    <% end %>
+  <% end %>
+
+  <%= render layout: "dashboard/guide_section", locals: { number: 7, title: "Resources Created" } do %>
+    <p>The Terraform module creates:</p>
+    <table class="guide-table">
+      <tr>
+        <td><strong>SES Configuration Set</strong></td>
+        <td>Tracks email events (delivery, bounce, open, click)</td>
+      </tr>
+      <tr>
+        <td><strong>SNS Topic</strong></td>
+        <td>Receives events from SES</td>
+      </tr>
+      <tr>
+        <td><strong>SNS Subscription</strong></td>
+        <td>Forwards events to your webhook URL</td>
+      </tr>
+      <tr>
+        <td><strong>IAM User</strong></td>
+        <td>Credentials for sending emails (ses:SendRawEmail)</td>
+      </tr>
+    </table>
+  <% end %>
+</div>

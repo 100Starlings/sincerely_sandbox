@@ -6,13 +6,19 @@
 # - anything else or unset: Filter by user email (for public deployment)
 #
 # Authentication is required in both modes.
+#
+# EMAIL_PROVIDER chooses the email provider: "ses" (default) or "mailjet" (local mode only).
 
-LOCAL_MODE = ENV["SANDBOX_MODE"] == "local"
+AppConfig.validate!
 
-# Authentication - required in both modes
+# Authentication - required in both modes. The verification is checked here too, not only at
+# sign-in: a session started with Mailjet is still valid after switching to SES.
 Sincerely.authenticate_with = -> {
-  unless user_signed_in?
+  if !user_signed_in?
     redirect_to main_app.new_user_session_path, alert: "Please login to access the dashboard"
+  elsif current_user.verification_required?
+    redirect_to main_app.pending_verification_path(email: current_user.email),
+                alert: "Please verify your email to access the dashboard"
   end
 }
 
@@ -21,7 +27,7 @@ Sincerely.config.logout_url = "/users/sign_out"
 Sincerely.config.logout_label = "Logout"
 
 # Data filtering
-if LOCAL_MODE
+if AppConfig.local_mode?
   # Local mode: See all notifications and events
   Sincerely.config.filter_notifications_by = nil
 else

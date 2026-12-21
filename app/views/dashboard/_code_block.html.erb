@@ -1,0 +1,9 @@
+<%# A code block with a copy button. Use it as a layout: the block is the code, with < and > escaped.
+    Pass copy: to copy something shorter than the code shown. %>
+<% code = CGI.unescapeHTML(yield).strip %>
+<div class="code-block">
+  <pre><%= code %></pre>
+  <button class="copy-btn" data-copy="<%= local_assigns.fetch(:copy, code) %>" title="Copy">
+    <%= icon :copy %>
+  </button>
+</div>

@@ -1,0 +1,13 @@
+<div class="hero">
+  <h1><%= AppConfig::APP_NAME %></h1>
+  <p class="hero-subtitle"><%= AppConfig::APP_DESCRIPTION %></p>
+  <div class="hero-actions">
+    <a href="<%= AppConfig::ENGINE_PATH %>" class="btn btn-primary">
+      <%= icon :bolt, size: 18 %>
+      Dashboard
+    </a>
+    <a href="<%= AppConfig::LINKS[:landing_page] %>" target="_blank" class="btn btn-secondary">
+      Landing Page
+    </a>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<%= render layout: "dashboard/code_block" do %>
+# config/sincerely.yml, next to email
+sms:
+  delivery_system: Sincerely::DeliverySystems::SmsImiConnect
+  options:
+    sandbox: true # Webex Connect sandbox: real SMS, only to verified numbers
+    api_key: &lt;%= ENV['SMS_SANDBOX_API_KEY'].to_json %&gt;
+    sender: &lt;%= ENV['SMS_SANDBOX_SENDER'].to_json %&gt;
+
+# Send an SMS
+template = Sincerely::Templates::SmsLiquidTemplate.create!(
+  name: "greeting", text_content: "Hello {{ name }}"
+)
+
+begin
+  Notification.create!(
+    recipient: "+447700900123", notification_type: "sms", template: template,
+    delivery_options: { template_data: { name: "Sam" } }
+  ).deliver
+rescue Sincerely::DeliverySystems::SmsImiConnect::RateLimited
+  # Not sent: safe to try again later
+rescue Sincerely::DeliverySystems::SmsImiConnect::Rejected
+  # Refused: fix the cause and create a new notification
+rescue Sincerely::DeliverySystems::SmsImiConnect::Unconfirmed
+  # May have been sent: check Webex before sending again
+end
+<% end %>
+<div class="step-note">
+  <%= icon :info %>
+  <span>See the <a href="<%= AppConfig::LINKS[:sms_guide] %>" target="_blank">SMS guide</a> for the sandbox setup and the production options.</span>
+</div>

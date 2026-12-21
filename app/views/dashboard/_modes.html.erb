@@ -1,0 +1,59 @@
+<div class="card">
+  <h2>Sandbox Modes</h2>
+  <p class="section-description">Choose the mode that fits your use case. Both modes require authentication.</p>
+
+  <div class="modes-grid">
+    <div class="mode-box mode-local">
+      <div class="mode-header">
+        <div class="mode-icon">
+          <%= icon :computer, size: 24 %>
+        </div>
+        <h3>Local Mode</h3>
+      </div>
+      <p class="mode-description">For local development and testing</p>
+      <div class="code-block code-block-small">
+        <code>SANDBOX_MODE=local</code>
+      </div>
+      <ul class="mode-features">
+        <% [
+          "See all notifications and events",
+          "Verify additional emails for testing (Amazon SES)",
+          "Switch to Mailjet with EMAIL_PROVIDER=mailjet, without an AWS account",
+          "No data filtering applied",
+          "Best for: solo development"
+        ].each do |feature| %>
+          <li><%= icon :check %> <%= feature %></li>
+        <% end %>
+      </ul>
+    </div>
+
+    <div class="mode-box mode-public">
+      <div class="mode-header">
+        <div class="mode-icon">
+          <%= icon :earth, size: 24 %>
+        </div>
+        <h3>Public Mode</h3>
+        <span class="mode-badge">Default</span>
+      </div>
+      <p class="mode-description">For shared/public deployments</p>
+      <div class="code-block code-block-small">
+        <code>SANDBOX_MODE=</code><span class="code-comment">(unset or not "local")</span>
+      </div>
+      <ul class="mode-features">
+        <% [
+          "Users only see their own data",
+          "Privacy protections enabled",
+          "Data filtered by recipient",
+          "Best for: shared deployments"
+        ].each do |feature| %>
+          <li><%= icon :check %> <%= feature %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+
+  <div class="modes-note">
+    <%= icon :info %>
+    <span>Both modes require Devise authentication. With Amazon SES, accounts are also verified by AWS. The difference is data visibility and extra features. See the <%= snippet_link :aws %> section below.</span>
+  </div>
+</div>

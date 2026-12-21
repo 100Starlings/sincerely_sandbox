@@ -1,0 +1,15 @@
+<%= render layout: "dashboard/code_block" do %>
+# config/sincerely.yml
+defaults: &defaults
+  notification_model_name: Notification
+  delivery_methods:
+    email:
+      delivery_system: Sincerely::DeliverySystems::EmailAwsSes
+      options:
+        region: &lt;%= ENV['AWS_REGION'] %&gt;
+        access_key_id: &lt;%= ENV['AWS_ACCESS_KEY_ID'] %&gt;
+        secret_access_key: &lt;%= ENV['AWS_SECRET_ACCESS_KEY'] %&gt;
+        configuration_set_name: &lt;%= ENV['AWS_SES_CONFIGURATION_SET'] %&gt;
+        # Required by the webhook, which answers 403 to any other topic
+        topic_arn: &lt;%= ENV['AWS_SNS_TOPIC_ARN'] %&gt;
+<% end %>

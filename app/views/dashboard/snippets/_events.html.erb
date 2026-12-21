@@ -1,0 +1,8 @@
+<%= render layout: "dashboard/code_block" do %>
+# config/initializers/sincerely_events.rb
+# Runs when a notification becomes rejected, bounced or complained
+ActiveSupport::Notifications.subscribe("delivery_failed.sincerely") do |event|
+  # Also in the payload: recipient, template and reason, which can hold personal data
+  Rails.logger.warn("Notification #{event.payload[:notification_id]} #{event.payload[:state]}")
+end
+<% end %>
