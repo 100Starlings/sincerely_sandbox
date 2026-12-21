@@ -73,7 +73,7 @@ class VerificationsController < ApplicationController
   end
 
   def require_local_mode
-    unless ENV["SANDBOX_MODE"] == "local"
+    unless AppConfig.local_mode?
       redirect_to root_path, alert: "This feature is only available in local mode."
     end
   end

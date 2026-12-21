@@ -7,8 +7,6 @@
 #
 # Authentication is required in both modes.
 
-LOCAL_MODE = ENV["SANDBOX_MODE"] == "local"
-
 # Authentication - required in both modes
 Sincerely.authenticate_with = -> {
   unless user_signed_in?
@@ -21,7 +19,7 @@ Sincerely.config.logout_url = "/users/sign_out"
 Sincerely.config.logout_label = "Logout"
 
 # Data filtering
-if LOCAL_MODE
+if AppConfig.local_mode?
   # Local mode: See all notifications and events
   Sincerely.config.filter_notifications_by = nil
 else

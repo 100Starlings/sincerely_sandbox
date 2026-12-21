@@ -18,4 +18,10 @@ module AppConfig
 
   # Engine configuration
   ENGINE_PATH = "/sincerely"
+
+  class << self
+    def local_mode?
+      ENV["SANDBOX_MODE"] == "local"
+    end
+  end
 end
