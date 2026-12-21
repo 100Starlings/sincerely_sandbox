@@ -155,6 +155,7 @@ sincerely_sandbox/
 | Problem | Cause |
 |---|---|
 | The SES webhook answers 403 | `AWS_SNS_TOPIC_ARN` is missing or is not the topic that sent the event |
+| "Error sending verification email" when registering | The AWS credentials or region are missing or wrong. The account is not created; fix `.env` and register again |
 
 ## Links
 

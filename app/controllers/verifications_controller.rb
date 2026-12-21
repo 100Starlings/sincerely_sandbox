@@ -1,10 +1,8 @@
 # frozen_string_literal: true
 
 class VerificationsController < ApplicationController
-  include SesClient
-
-  before_action :authenticate_user!, only: [:verify_additional_email]
-  before_action :require_local_mode, only: [:verify_additional_email]
+  before_action :authenticate_user!, only: [ :verify_additional_email ]
+  before_action :require_local_mode, only: [ :verify_additional_email ]
 
   def pending
     @email = params[:email]
@@ -14,67 +12,41 @@ class VerificationsController < ApplicationController
   end
 
   def check_status
-    email = params[:email]&.downcase&.strip
-    @user = User.find_by(email: email)
+    user = User.find_by(email: submitted_email)
+    return redirect_to new_user_registration_path, alert: "Email not found. Please register." unless user
 
-    unless @user
-      redirect_to new_user_registration_path, alert: "Email not found. Please register."
-      return
-    end
-
-    check_verification_status(@user)
-
-    if @user.verified?
+    case user.check_verification
+    when :verified
       redirect_to new_user_session_path, notice: "Email verified! You can now login."
-    else
-      redirect_to pending_verification_path(email: @user.email),
-                  alert: "Email not verified yet. Please check your inbox."
+    when :pending
+      redirect_to_pending user, alert: "Email not verified yet. Please check your inbox."
     end
+  rescue SesIdentity::Error
+    redirect_to_pending user, alert: "Could not check the verification with AWS. Check your AWS settings and try again."
   end
 
-  # Verify additional emails in SES (local mode only)
-  # This allows sending to more recipients without creating accounts
   def verify_additional_email
-    email = params[:email]&.downcase&.strip
+    email = submitted_email
+    return redirect_to root_path, alert: "Email is required." if email.blank?
+    return redirect_to root_path, alert: "Invalid email format." unless email.match?(URI::MailTo::EMAIL_REGEXP)
 
-    if email.blank?
-      redirect_to root_path, alert: "Email is required."
-      return
-    end
-
-    unless email.match?(URI::MailTo::EMAIL_REGEXP)
-      redirect_to root_path, alert: "Invalid email format."
-      return
-    end
-
-    begin
-      ses_client.verify_email_identity(email_address: email)
-      redirect_to root_path, notice: "Verification email sent to #{email}. Check inbox to confirm."
-    rescue Aws::SES::Errors::ServiceError => e
-      Rails.logger.error("SES verify_email_identity failed for #{email}: #{e.message}")
-      redirect_to root_path, alert: "Failed to send verification: #{e.message}"
-    end
+    SesIdentity.new(email).request_verification
+    redirect_to root_path, notice: "Verification email sent to #{email}. Check inbox to confirm."
+  rescue SesIdentity::Error => e
+    redirect_to root_path, alert: "Failed to send verification: #{e.message}"
   end
 
   private
 
-  def check_verification_status(user)
-    return if user.verified?
+  def submitted_email
+    params[:email]&.downcase&.strip
+  end
 
-    resp = ses_client.get_identity_verification_attributes(
-      identities: [user.email]
-    )
-    status = resp.verification_attributes[user.email]&.verification_status
-
-    user.update!(ses_verification_status: :verified) if status == "Success"
-  rescue Aws::SES::Errors::ServiceError => e
-    Rails.logger.error("SES verification check failed for #{user.email}: #{e.message}")
-    # Don't raise - let the user retry later
+  def redirect_to_pending(user, **flash)
+    redirect_to pending_verification_path(email: user.email), **flash
   end
 
   def require_local_mode
-    unless AppConfig.local_mode?
-      redirect_to root_path, alert: "This feature is only available in local mode."
-    end
+    redirect_to root_path, alert: "This feature is only available in local mode." unless AppConfig.local_mode?
   end
 end

@@ -7,6 +7,13 @@ class User < ApplicationRecord
 
   validates :email, presence: true, uniqueness: { case_sensitive: false }
 
+  # Returns :verified or :pending. Raises SesIdentity::Error when AWS can't answer.
+  def check_verification
+    return :verified if verified?
+
+    SesIdentity.new(email).check_verification.tap { |result| verified! if result == :verified }
+  end
+
   # Query-based rate limiting (uses actual notification data)
   def emails_sent_today
     Notification.where(user: self)
