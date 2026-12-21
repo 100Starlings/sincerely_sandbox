@@ -1,6 +1,6 @@
 <%= render layout: "dashboard/code_block" do %>
 # config/initializers/sincerely.rb
-# Option 1: Session-based auth (like this sandbox)
+# Option 1: Session-based auth
 Sincerely.authenticate_with = -> {
   unless session[:authenticated]
     redirect_to main_app.login_path, alert: "Please login"
@@ -10,7 +10,7 @@ Sincerely.authenticate_with = -> {
 
 <%= render layout: "dashboard/code_block" do %>
 # config/initializers/sincerely.rb
-# Option 2: With Devise
+# Option 2: With Devise (like this sandbox)
 Sincerely.authenticate_with = -> {
   authenticate_user!
   redirect_to "/" unless current_user.admin?
