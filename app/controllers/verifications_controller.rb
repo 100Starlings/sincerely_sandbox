@@ -13,7 +13,7 @@ class VerificationsController < ApplicationController
   end
 
   def check_status
-    user = User.find_by(email: submitted_email)
+    user = User.find_by(email: params[:email])
     return redirect_to new_user_registration_path, alert: "Email not found. Please register." unless user
 
     case user.check_verification
@@ -29,7 +29,7 @@ class VerificationsController < ApplicationController
   end
 
   def verify_additional_email
-    email = submitted_email
+    email = params[:email]&.downcase&.strip
     return redirect_to root_path, alert: "Email is required." if email.blank?
     return redirect_to root_path, alert: "Invalid email format." unless email.match?(URI::MailTo::EMAIL_REGEXP)
 
@@ -40,10 +40,6 @@ class VerificationsController < ApplicationController
   end
 
   private
-
-  def submitted_email
-    params[:email]&.downcase&.strip
-  end
 
   def redirect_to_pending(user, **flash)
     redirect_to pending_verification_path(email: user.email), **flash

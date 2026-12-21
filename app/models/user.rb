@@ -7,6 +7,9 @@ class User < ApplicationRecord
 
   enum :ses_verification_status, { pending: 0, verified: 1 }
 
+  # Also applies to User.find_by(email:).
+  normalizes :email, with: ->(email) { email.strip.downcase }
+
   validates :email, presence: true, uniqueness: { case_sensitive: false }
 
   # Only SES verifies addresses. With Mailjet, a pending account can sign in and send.

@@ -2,8 +2,7 @@
 
 class Users::SessionsController < Devise::SessionsController
   def create
-    email = params[:user][:email]&.downcase&.strip
-    user = User.find_by(email: email)
+    user = User.find_by(email: params[:user][:email])
 
     if user&.verification_required?
       flash[:alert] = "Please verify your email first. If you don't have the AWS verification email, click Check Status."
