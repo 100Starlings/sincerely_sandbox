@@ -13,8 +13,9 @@ Rails.application.routes.draw do
   # Sincerely dashboard
   mount Sincerely::Engine, at: '/sincerely'
 
-  # Webhook endpoint for AWS SES events
+  # Webhook endpoints for delivery events
   resources :ses_webhooks, only: :create
+  resources :mailjet_webhooks, only: :create
 
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check

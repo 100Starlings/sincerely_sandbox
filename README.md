@@ -88,6 +88,17 @@ To send real emails via Amazon SES:
 
 2. In Mailjet, validate the sender address or domain, and use it as the sender of your templates.
 
+3. To receive events, expose the app with a tunnel. ngrok (`ngrok-free.dev`, `ngrok.io`) and Cloudflare (`trycloudflare.com`) hosts are allowed in development:
+   ```bash
+   cloudflared tunnel --url http://localhost:3000
+   ```
+
+4. In Mailjet's event notification settings (Event API), set this URL for the sent, open, click, bounce, blocked and spam events, with **Group Events** on:
+   ```
+   https://USERNAME:PASSWORD@your-tunnel.trycloudflare.com/mailjet_webhooks
+   ```
+   URL-encode the password if it has special characters. Open and click events also need tracking turned on in Mailjet.
+
 ## Features
 
 ### Authentication
@@ -159,6 +170,7 @@ sincerely_sandbox/
 ├── app/
 │   ├── controllers/
 │   │   ├── dashboard_controller.rb    # Developer Hub landing page
+│   │   ├── mailjet_webhooks_controller.rb # Mailjet webhook handler
 │   │   └── ses_webhooks_controller.rb # AWS SES webhook handler
 │   └── views/
 │       └── dashboard/
@@ -186,6 +198,7 @@ sincerely_sandbox/
 | Problem | Cause |
 |---|---|
 | The SES webhook answers 403 | `AWS_SNS_TOPIC_ARN` is missing or is not the topic that sent the event |
+| The Mailjet webhook answers 401 | The URL has no credentials, they don't match `MAILJET_WEBHOOK_USERNAME` and `MAILJET_WEBHOOK_PASSWORD`, or these are not set |
 | A send fails with "daily limit reached" | `USER_DAILY_EMAIL_LIMIT` (10 by default) or `APP_DAILY_EMAIL_LIMIT` (200) |
 | "Error sending verification email" when registering | The AWS credentials or region are missing or wrong. The account is not created; fix `.env` and register again |
 
