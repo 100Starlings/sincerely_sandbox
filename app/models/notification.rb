@@ -3,7 +3,8 @@ class Notification < ApplicationRecord
 
   belongs_to :user, optional: true
 
-  before_create :assign_current_user
+  # Before the validation, which checks the user's limit.
+  before_validation :assign_current_user, on: :create
   validate :check_send_limits, on: :create
 
   # App-wide rate limiting

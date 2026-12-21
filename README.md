@@ -149,12 +149,14 @@ sincerely_sandbox/
 
 1. Run `bin/rails db:migrate`, which adds the index on `message_id`.
 2. Using SES, add `AWS_SES_CONFIGURATION_SET` and `AWS_SNS_TOPIC_ARN` to `.env`. The configuration set used to be fixed as `sincerely-config`.
+3. The daily limit per user is now enforced, also in local mode. Raise it with `USER_DAILY_EMAIL_LIMIT`.
 
 ## Troubleshooting
 
 | Problem | Cause |
 |---|---|
 | The SES webhook answers 403 | `AWS_SNS_TOPIC_ARN` is missing or is not the topic that sent the event |
+| A send fails with "daily limit reached" | `USER_DAILY_EMAIL_LIMIT` (10 by default) or `APP_DAILY_EMAIL_LIMIT` (200) |
 | "Error sending verification email" when registering | The AWS credentials or region are missing or wrong. The account is not created; fix `.env` and register again |
 
 ## Links
