@@ -23,7 +23,7 @@
           <span class="usage-count"><%= @sent_today_count %> / <%= @daily_limit %></span>
         </div>
         <div class="usage-bar">
-          <div class="usage-progress" style="width: <%= (@sent_today_count.to_f / @daily_limit * 100).clamp(0, 100) %>%"></div>
+          <div class="usage-progress" style="width: <%= usage_percentage(@sent_today_count, @daily_limit) %>%"></div>
         </div>
         <div class="usage-reset">Resets in <%= @resets_in %></div>
       </div>
