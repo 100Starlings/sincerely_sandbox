@@ -5,10 +5,10 @@
       var text = this.getAttribute('data-copy');
       navigator.clipboard.writeText(text).then(function() {
         btn.classList.add('copied');
-        btn.innerHTML = '<%= icon :check %>';
+        btn.innerHTML = '<%= j icon(:check) %>';
         setTimeout(function() {
           btn.classList.remove('copied');
-          btn.innerHTML = '<%= icon :copy %>';
+          btn.innerHTML = '<%= j icon(:copy) %>';
         }, 2000);
       });
     });
